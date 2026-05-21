@@ -1,0 +1,34 @@
+services:
+  store:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_HOST=0.0.0.0
+      - FLASK_DEBUG=0
+      - SECRET_KEY=change-me-in-production
+      - DATABASE_URL=sqlite:////app/instance/store.db
+      - CARD_SERVICE_URL=http://card-service:4000
+      - CARD_SERVICE_API_KEY=dev-store-api-key-change-in-production
+      - CARD_SERVICE_HMAC_SECRET=dev-hmac-secret-change-in-production
+    volumes:
+      - ./instance:/app/instance
+      - ./uploads:/app/uploads
+    depends_on:
+      - card-service
+
+  card-service:
+    build:
+      context: ./card_service
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - CARD_SECRET_KEY=change-me-card-secret
+      - CARD_DATABASE_URL=sqlite:////app/instance/card_service.db
+      - CARD_INTERNAL_API_KEY=dev-store-api-key-change-in-production
+      - CARD_HMAC_SECRET=dev-hmac-secret-change-in-production
+      - CARD_ENCRYPTION_KEY=dev-fernet-key-generate-with-cryptography
+      - JWT_SECRET_KEY=change-me-jwt-secret
+    volumes:
+      - ./card_service/instance:/app/instance

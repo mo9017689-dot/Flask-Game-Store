@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+
+{% block title %}Transactions{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Transactions</h2>
+
+    {% if transactions %}
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Buyer</th>
+                                <th>Game</th>
+                                <th>Amount</th>
+                                <th>Commission</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for transaction in transactions %}
+
+                            <tr>
+
+                                <!-- BUYER -->
+                                <td>
+                                    {{ transaction.buyer.username }}
+                                </td>
+
+                                <!-- GAME -->
+                                <td>
+
+                                    {% if transaction.game %}
+                                        {{ transaction.game.title }}
+                                    {% else %}
+                                        — (Wallet Topup)
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- AMOUNT -->
+                                <td>
+                                    ${{ transaction.amount }}
+                                </td>
+
+                                <!-- COMMISSION -->
+                                <td>
+                                    ${{ transaction.commission_amount }}
+                                </td>
+
+                                <!-- TYPE -->
+                                <td>
+
+                                    {% if transaction.type == 'purchase' %}
+
+                                        <span class="badge bg-primary">
+                                            Purchase
+                                        </span>
+
+                                    {% elif transaction.type == 'topup' %}
+
+                                        <span class="badge bg-info text-dark">
+                                            Wallet Topup
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            {{ transaction.type }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- STATUS -->
+                                <td>
+
+                                    {% if transaction.status == 'success' %}
+
+                                        <span class="badge bg-success">
+                                            Success
+                                        </span>
+
+                                    {% elif transaction.status == 'failed' %}
+
+                                        <span class="badge bg-danger">
+                                            Failed
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            {{ transaction.status }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- DATE -->
+                                <td>
+                                    {{ transaction.timestamp }}
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+        <div class="alert alert-info">
+            No transactions found.
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

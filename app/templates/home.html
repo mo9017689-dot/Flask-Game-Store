@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Game Store{% endblock %}
+
+{% block content %}
+
+<div class="home-container">
+    <!-- Hero Section -->
+    <div class="mb-5">
+        <h1 class="home-title">Welcome to Game Store</h1>
+        <p class="lead text-secondary mb-4">
+            Your ultimate destination to buy, sell, and download amazing games!
+        </p>
+    </div>
+
+    <!-- Features -->
+    <div class="row mb-5">
+        <div class="col-md-4 mb-3">
+            <div class="feature-card card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Browse Games</h5>
+                    <p class="card-text">Discover a wide collection of games from talented developers. Search, filter, and find your next favorite game!</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="feature-card card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Safe Purchases</h5>
+                    <p class="card-text">Secure wallet system and instant game key delivery. Buy with confidence using our trusted platform.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="feature-card card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Sell Games</h5>
+                    <p class="card-text">Start selling your games and earn money instantly. Share your creations with our community!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Row 2 -->
+    <div class="row mb-5">
+        <div class="col-md-4 mb-3">
+            <div class="feature-card card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Reviews &amp; Ratings</h5>
+                    <p class="card-text">Read reviews from other gamers. Share your thoughts and help others discover great games!</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="feature-card card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Wishlist</h5>
+                    <p class="card-text">Save games for later. Build your perfect game library without breaking the bank!</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="feature-card card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Smart Search</h5>
+                    <p class="card-text">Advanced search and filtering. Find exactly what you're looking for in seconds!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Buttons -->
+    <div class="cta-buttons d-flex flex-wrap justify-content-center gap-3">
+        <a href="{{ url_for('buyer.browse') }}" class="btn btn-outline-primary btn-lg px-5">
+            Browse Games
+        </a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg px-5">
+            Login
+        </a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-success btn-lg px-5">
+            Create Account
+        </a>
+    </div>
+
+    <!-- Demo Info -->
+    <div class="demo-box mt-5">
+        <p class="mb-1"><strong>Try the demo</strong></p>
+        <p class="mb-0 small">
+            Buyer: <code>buyer@test.com</code> &nbsp;|&nbsp;
+            Seller: <code>seller@test.com</code> &nbsp;|&nbsp;
+            Admin: <code>admin@test.com</code><br>
+            Password for all: <code>password123</code>
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}

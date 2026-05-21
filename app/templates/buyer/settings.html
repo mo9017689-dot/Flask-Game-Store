@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Account Settings{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Account Settings</h1>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Change Email -->
+            <div class="card mb-3">
+                <div class="card-header bg-primary">
+                    <h5 class="mb-0 text-white">📧 Change Email</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label">Current Email</label>
+                            <input type="email" class="form-control" value="{{ user.email }}" disabled>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">New Email</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        <input type="hidden" name="action" value="change-email">
+                        <button type="submit" class="btn btn-primary">Update Email</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Change Password -->
+            <div class="card mb-3">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0">🔒 Change Password</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="old_password" class="form-label">Current Password</label>
+                            <input type="password" id="old_password" name="old_password" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="new_password" class="form-label">New Password</label>
+                            <input type="password" id="new_password" name="new_password" class="form-control" required minlength="8">
+                            <small class="form-text text-muted">At least 8 characters</small>
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirm_password" class="form-label">Confirm Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" class="form-control" required>
+                        </div>
+                        <input type="hidden" name="action" value="change-password">
+                        <button type="submit" class="btn btn-warning">Update Password</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Notification Preferences -->
+            <div class="card mb-3">
+                <div class="card-header bg-info">
+                    <h5 class="mb-0 text-white">🔔 Notifications</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check form-switch">
+                        <form method="POST" style="display: inline;">
+                            <input type="hidden" name="action" value="toggle-notifications">
+                            <button type="submit" class="btn btn-sm {% if user.notifications_enabled %}btn-success{% else %}btn-secondary{% endif %}">
+                                {% if user.notifications_enabled %}
+                                    ✓ Notifications Enabled
+                                {% else %}
+                                    ✗ Notifications Disabled
+                                {% endif %}
+                            </button>
+                        </form>
+                    </div>
+                    <p class="mt-2 text-muted small">
+                        {% if user.notifications_enabled %}
+                            You'll receive emails for purchases, sales, and refunds.
+                        {% else %}
+                            Email notifications are currently disabled.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Account Info -->
+            <div class="card">
+                <div class="card-header bg-secondary">
+                    <h5 class="mb-0 text-white">ℹ️ Account Information</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Username:</strong> {{ user.username }}</p>
+                    <p><strong>Account Created:</strong> {{ user.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+                    <p><strong>Role:</strong> {{ user.role.title() }}</p>
+                    <p><strong>Status:</strong> 
+                        <span class="badge {% if user.status == 'active' %}bg-success{% else %}bg-danger{% endif %}">
+                            {{ user.status.title() }}
+                        </span>
+                    </p>
+                    <p><strong>Email Verified:</strong> 
+                        <span class="badge {% if user.email_verified %}bg-success{% else %}bg-warning{% endif %}">
+                            {% if user.email_verified %}Yes{% else %}No{% endif %}
+                        </span>
+                    </p>
+                    <hr>
+                    <a href="{{ url_for('buyer.profile') }}" class="btn btn-outline-secondary">Back to Profile</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5>💡 Security Tips</h5>
+                    <ul class="small">
+                        <li>Use a strong password (12+ characters)</li>
+                        <li>Enable email verification</li>
+                        <li>Keep your email updated</li>
+                        <li>Never share your password</li>
+                        <li>Log out when using shared devices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

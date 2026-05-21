@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}My Wishlist{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">My Wishlist</h1>
+
+{% if wishlist_items %}
+    <div class="row">
+        {% for item in wishlist_items %}
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card game-card h-100">
+                    <div class="card-body">
+                        <h5 class="game-title">{{ item.game.title }}</h5>
+                        <p class="card-text text-muted small">
+                            <strong>Category:</strong> {{ item.game.category }}
+                        </p>
+                        <p class="card-text small">
+                            {{ item.game.description[:100] }}...
+                        </p>
+                        
+                        {% if item.game.reviews %}
+                            <div class="mb-2">
+                                {% set avg_rating = (item.game.reviews|map(attribute='rating')|sum) / item.game.reviews|length %}
+                                <span class="badge bg-warning text-dark">⭐ {{ "%.1f"|format(avg_rating) }}</span>
+                            </div>
+                        {% endif %}
+                        
+                        <p class="h5 text-success mb-3">${{ "%.2f"|format(item.game.price) }}</p>
+                        
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('buyer.game_detail', game_id=item.game.id) }}" 
+                               class="btn btn-info btn-sm">
+                                View Details
+                            </a>
+                            <form method="POST" action="{{ url_for('buyer.wishlist') }}">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="game_id" value="{{ item.game.id }}">
+                                <input type="hidden" name="action" value="remove">
+                                <button type="submit" class="btn btn-danger btn-sm w-100">
+                                    Remove from Wishlist
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        <p>Your wishlist is empty.</p>
+        <a href="{{ url_for('buyer.browse') }}" class="btn btn-primary">
+            Browse Games
+        </a>
+    </div>
+{% endif %}
+
+{% endblock %}

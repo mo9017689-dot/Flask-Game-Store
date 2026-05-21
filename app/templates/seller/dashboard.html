@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}Seller Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Seller Dashboard</h2>
+
+    <!-- STATS SECTION -->
+    <div class="row mb-4">
+
+        <!-- TOTAL GAMES -->
+        <div class="col-md-6">
+
+            <div class="card shadow-sm text-center">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">Total Games</h5>
+
+                    <h2 class="text-primary">
+                        {{ games|length }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL EARNINGS -->
+        <div class="col-md-6">
+
+            <div class="card shadow-sm text-center">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">Total Earnings</h5>
+
+                    <h2 class="text-success">
+                        ${{ total_earnings }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="mb-4">
+
+        <a href="{{ url_for('seller.add_game') }}"
+           class="btn btn-success me-2">
+            + Add New Game
+        </a>
+
+        <a href="{{ url_for('seller.games_list') }}"
+           class="btn btn-primary">
+            Manage Games
+        </a>
+
+    </div>
+
+    <!-- GAMES LIST -->
+    <div class="row">
+
+        {% for game in games %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <!-- TITLE -->
+                    <h5 class="card-title">
+                        {{ game.title }}
+                    </h5>
+
+                    <!-- PRICE -->
+                    <p class="mb-1">
+                        <strong>Price:</strong>
+                        ${{ game.price }}
+                    </p>
+
+                    <!-- STATUS -->
+                    <p class="mb-1">
+                        <strong>Status:</strong>
+                        {% if game.status == 'active' %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                {{ game.status }}
+                            </span>
+                        {% endif %}
+                    </p>
+
+                    <!-- DOWNLOADS -->
+                    <p class="mb-3">
+                        <strong>Downloads:</strong>
+                        {{ game.downloads_count }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+        {% if not games %}
+        <p class="text-muted">You haven't uploaded any games yet.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

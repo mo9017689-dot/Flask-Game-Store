@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Service Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="layout">
+        <aside class="glass sidebar">
+            <h1>Card Admin</h1>
+            <p class="tag">Fictional sandbox</p>
+            <nav>
+                <a href="#stats" class="active">Overview</a>
+                <a href="#cards">Cards</a>
+                <a href="#fraud">Fraud</a>
+                <a href="#audit">Audit</a>
+            </nav>
+            <button id="themeToggle" class="btn ghost">Toggle theme</button>
+        </aside>
+        <main class="main">
+            <header class="glass topbar">
+                <h2>Virtual Card Control Panel</h2>
+                <span id="liveStatus" class="pill">Live</span>
+            </header>
+            <section id="stats" class="grid stats"></section>
+            <section class="glass panel">
+                <h3>Spending overview</h3>
+                <canvas id="spendChart" height="80"></canvas>
+            </section>
+            <section id="cards" class="glass panel">
+                <h3>Cards monitor</h3>
+                <div id="cardsList" class="cards-grid"></div>
+            </section>
+            <section id="fraud" class="glass panel">
+                <h3>Fraud alerts</h3>
+                <div id="fraudList"></div>
+            </section>
+            <section id="audit" class="glass panel">
+                <h3>Audit logs</h3>
+                <div id="auditList" class="log-list"></div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

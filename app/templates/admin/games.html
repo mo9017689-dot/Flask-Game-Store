@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Games{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">All Games</h2>
+
+    {% if games %}
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Seller</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Downloads</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for game in games %}
+
+                            <tr>
+
+                                <!-- TITLE -->
+                                <td>
+                                    {{ game.title }}
+                                </td>
+
+                                <!-- SELLER -->
+                                <td>
+                                    {{ game.seller.username }}
+                                </td>
+
+                                <!-- PRICE -->
+                                <td>
+
+                                    {% if game.price == 0 %}
+                                        Free
+                                    {% else %}
+                                        ${{ game.price }}
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- STATUS -->
+                                <td>
+
+                                    {% if game.status == 'active' %}
+
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+
+                                    {% elif game.status == 'removed' %}
+
+                                        <span class="badge bg-danger">
+                                            Removed
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            {{ game.status }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- DOWNLOADS -->
+                                <td>
+                                    {{ game.downloads_count }}
+                                </td>
+
+                                <!-- ACTIONS -->
+                                <td>
+
+                                    {% if game.status != 'removed' %}
+
+                                        <form action="{{ url_for('admin.remove_game', game_id=game.id) }}"
+                                              method="POST"
+                                              class="d-inline">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm">
+                                                Remove
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <span class="text-muted">
+                                            Removed
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+        <div class="alert alert-info">
+            No games found.
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

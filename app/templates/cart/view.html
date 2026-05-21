@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<h1 class="page-title">Shopping Cart</h1>
+{% if cart and cart.items %}
+<table class="table">
+    <thead><tr><th>Game</th><th>Price</th><th></th></tr></thead>
+    <tbody>
+        {% for item in cart.items %}
+        <tr>
+            <td class="game-title">{{ item.game.title }}</td>
+            <td>${{ "%.2f"|format(item.game.price) }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('cart.remove_from_cart', item_id=item.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm btn-outline-danger">Remove</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p class="game-price">Total: ${{ "%.2f"|format(total) }}</p>
+<a href="{{ url_for('payment.checkout') }}" class="btn btn-primary btn-lg">Checkout with Virtual Card</a>
+{% else %}
+<p class="text-muted">Your cart is empty. <a href="{{ url_for('buyer.browse') }}">Browse games</a></p>
+{% endif %}
+{% endblock %}

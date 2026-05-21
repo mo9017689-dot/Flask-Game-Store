@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ user.username }}</h3>
+                    <p class="text-muted">{{ user.email }}</p>
+                    <hr>
+                    <p><strong>Role:</strong> <span class="badge bg-info">{{ user.role.title() }}</span></p>
+                    <p><strong>Status:</strong> <span class="badge {% if user.email_verified %}bg-success{% else %}bg-warning{% endif %}">
+                        {% if user.email_verified %}Verified{% else %}Unverified{% endif %}
+                    </span></p>
+                    <p class="mb-0"><strong>Wallet:</strong> ${{ "%.2f"|format(user.wallet_balance) }}</p>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-header bg-primary">
+                    <h5 class="mb-0 text-white">Account Stats</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Total Purchases:</strong> {{ stats.total_purchases }}</p>
+                    <p><strong>Total Spent:</strong> ${{ "%.2f"|format(stats.total_spent) }}</p>
+                    <p class="mb-0"><strong>Downloads:</strong> {{ stats.total_downloads }}</p>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-header bg-secondary">
+                    <h5 class="mb-0 text-white">Quick Links</h5>
+                </div>
+                <div class="card-body">
+                    <a href="{{ url_for('buyer.settings') }}" class="btn btn-sm btn-outline-primary w-100 mb-2">Settings</a>
+                    <a href="{{ url_for('buyer.purchase_history') }}" class="btn btn-sm btn-outline-info w-100 mb-2">Purchase History</a>
+                    <a href="{{ url_for('buyer.library') }}" class="btn btn-sm btn-outline-success w-100">My Library</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header bg-primary">
+                    <h5 class="mb-0 text-white">Recent Purchases</h5>
+                </div>
+                <div class="card-body">
+                    {% if transactions %}
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Item</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for txn in transactions %}
+                                        <tr>
+                                            <td>{{ txn.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                                            <td>
+                                                {% if txn.game %}
+                                                    <a href="{{ url_for('buyer.game_detail', game_id=txn.game_id) }}">
+                                                        {{ txn.game.title }}
+                                                    </a>
+                                                {% else %}
+                                                    Wallet Topup
+                                                {% endif %}
+                                            </td>
+                                            <td>${{ "%.2f"|format(txn.amount) }}</td>
+                                            <td>
+                                                <span class="badge {% if txn.status == 'success' %}bg-success{% else %}bg-danger{% endif %}">
+                                                    {{ txn.status.title() }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted">No transactions yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            {% if refund_requests %}
+            <div class="card mt-3">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0">Pending Refund Requests</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Item</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for req in refund_requests %}
+                                <tr>
+                                    <td>{{ req.created_at.strftime('%Y-%m-%d') }}</td>
+                                    <td>{{ req.transaction.game.title if req.transaction.game else 'N/A' }}</td>
+                                    <td><span class="badge bg-{{ 'warning' if req.status == 'pending' else 'success' if req.status == 'approved' else 'danger' }}">{{ req.status.title() }}</span></td>
+                                    <td>${{ "%.2f"|format(req.transaction.amount) }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

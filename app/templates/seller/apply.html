@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Become a Seller{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <!-- TITLE -->
+                    <h3 class="mb-3">Become a Seller</h3>
+
+                    <!-- DESCRIPTION -->
+                    <p class="text-muted mb-4">
+                        As a seller, you can upload your own games,
+                        set prices, and earn money from every sale.
+                        Join our marketplace and start publishing your games today.
+                    </p>
+
+                    <!-- FORM -->
+                    <form method="POST">
+
+                        {{ form.hidden_tag() }}
+
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            Apply Now
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

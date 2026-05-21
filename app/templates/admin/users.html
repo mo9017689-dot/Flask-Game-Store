@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Users{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Users</h2>
+
+    {% if users %}
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for user in users %}
+
+                            <tr>
+
+                                <!-- USERNAME -->
+                                <td>
+                                    {{ user.username }}
+                                </td>
+
+                                <!-- EMAIL -->
+                                <td>
+                                    {{ user.email }}
+                                </td>
+
+                                <!-- ROLE -->
+                                <td>
+                                    {{ user.role }}
+                                </td>
+
+                                <!-- STATUS -->
+                                <td>
+
+                                    {% if user.status == 'active' %}
+
+                                        <span class="badge bg-success">
+                                            Active
+                                        </span>
+
+                                    {% elif user.status == 'banned' %}
+
+                                        <span class="badge bg-danger">
+                                            Banned
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            {{ user.status }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- ACTIONS -->
+                                <td>
+
+                                    {% if user.role != 'admin' %}
+
+                                        <!-- ACTIVE → SHOW BAN -->
+                                        {% if user.status == 'active' %}
+
+                                            <form action="{{ url_for('admin.ban_user', user_id=user.id) }}"
+                                                  method="POST"
+                                                  class="d-inline">
+
+                                                <input type="hidden"
+                                                       name="csrf_token"
+                                                       value="{{ csrf_token() }}">
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm">
+                                                    Ban
+                                                </button>
+
+                                            </form>
+
+                                        <!-- BANNED → SHOW UNBAN -->
+                                        {% elif user.status == 'banned' %}
+
+                                            <form action="{{ url_for('admin.unban_user', user_id=user.id) }}"
+                                                  method="POST"
+                                                  class="d-inline">
+
+                                                <input type="hidden"
+                                                       name="csrf_token"
+                                                       value="{{ csrf_token() }}">
+
+                                                <button type="submit"
+                                                        class="btn btn-success btn-sm">
+                                                    Unban
+                                                </button>
+
+                                            </form>
+
+                                        {% endif %}
+
+                                    {% else %}
+
+                                        <span class="text-muted">
+                                            Protected
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+        <div class="alert alert-info">
+            No users found.
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

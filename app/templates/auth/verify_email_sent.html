@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Email{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success">
+                    <h4 class="mb-0 text-white">📧 Verify Your Email</h4>
+                </div>
+                <div class="card-body text-center py-5">
+                    <h2 class="mb-3">✓ Registration Complete!</h2>
+                    <p class="lead mb-4">
+                        We've sent you a verification email. Please check your inbox and click the link to verify your account.
+                    </p>
+                    
+                    <div class="alert alert-info">
+                        <p class="mb-2"><strong>📬 Check your email:</strong></p>
+                        <p class="mb-0 text-muted">If you don't see it, check your spam folder.</p>
+                    </div>
+                    
+                    <div class="mt-5">
+                        <p class="text-muted mb-3">Once verified, you can login and start shopping!</p>
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">
+                            Go to Login
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mt-3 bg-light">
+                <div class="card-body">
+                    <h6>💡 What's next?</h6>
+                    <ol class="mb-0">
+                        <li>Check your email for verification link</li>
+                        <li>Click the link to verify your account</li>
+                        <li>Return here and login</li>
+                        <li>Start exploring and buying games!</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

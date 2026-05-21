@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}Purchase History{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h1 class="mb-4">Purchase History</h1>
+    
+    {% if purchases.items %}
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Date</th>
+                    <th>Game</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for purchase in purchases.items %}
+                <tr>
+                    <td>{{ purchase.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td>
+                        {% if purchase.game %}
+                            <a href="{{ url_for('buyer.game_detail', game_id=purchase.game_id) }}">
+                                {{ purchase.game.title }}
+                            </a>
+                        {% else %}
+                            <span class="text-muted">Item Removed</span>
+                        {% endif %}
+                    </td>
+                    <td>${{ "%.2f"|format(purchase.amount) }}</td>
+                    <td>
+                        <span class="badge {% if purchase.status == 'success' %}bg-success{% elif purchase.status == 'pending' %}bg-warning{% else %}bg-danger{% endif %}">
+                            {{ purchase.status.title() }}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            {% if purchase.game %}
+                            <a href="{{ url_for('buyer.game_detail', game_id=purchase.game_id) }}" class="btn btn-info" title="View Game">
+                                👁️ View
+                            </a>
+                            {% endif %}
+                            
+                            {% if not purchase.refund_request and purchase.status == 'success' and purchase.game %}
+                            {% set days_since = (now - purchase.timestamp).days if now else 0 %}
+                            {% if days_since < 30 %}
+                            <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#refundModal{{ purchase.id }}" title="Request Refund">
+                                💰 Refund
+                            </button>
+                            
+                            <!-- Refund Modal -->
+                            <div class="modal fade" id="refundModal{{ purchase.id }}" tabindex="-1">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">Request Refund</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <form method="POST" action="{{ url_for('buyer.request_refund', transaction_id=purchase.id) }}">
+                                            <div class="modal-body">
+                                                <p>Game: <strong>{{ purchase.game.title }}</strong></p>
+                                                <p>Amount: <strong>${{ "%.2f"|format(purchase.amount) }}</strong></p>
+                                                <div class="mb-3">
+                                                    <label for="reason{{ purchase.id }}" class="form-label">Reason for Refund</label>
+                                                    <textarea id="reason{{ purchase.id }}" name="reason" class="form-control" rows="4" required placeholder="Please explain why you want a refund..."></textarea>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                <button type="submit" class="btn btn-warning">Request Refund</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            {% else %}
+                            <span class="badge bg-secondary" title="30-day refund window expired">Expired</span>
+                            {% endif %}
+                            {% endif %}
+                            
+                            {% if purchase.refund_request %}
+                            <span class="badge bg-info">Refund: {{ purchase.refund_request.status.title() }}</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Pagination -->
+    {% if purchases.pages > 1 %}
+    <nav aria-label="Page navigation" class="mt-4">
+        <ul class="pagination justify-content-center">
+            {% if purchases.has_prev %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('buyer.purchase_history', page=1) }}">First</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('buyer.purchase_history', page=purchases.prev_num) }}">Previous</a>
+            </li>
+            {% endif %}
+            
+            {% for page_num in purchases.iter_pages() %}
+                {% if page_num %}
+                    {% if page_num == purchases.page %}
+                    <li class="page-item active"><span class="page-link">{{ page_num }}</span></li>
+                    {% else %}
+                    <li class="page-item"><a class="page-link" href="{{ url_for('buyer.purchase_history', page=page_num) }}">{{ page_num }}</a></li>
+                    {% endif %}
+                {% else %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+                {% endif %}
+            {% endfor %}
+            
+            {% if purchases.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('buyer.purchase_history', page=purchases.next_num) }}">Next</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="{{ url_for('buyer.purchase_history', page=purchases.pages) }}">Last</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+    
+    {% else %}
+    <div class="alert alert-info">
+        <p class="mb-0">You haven't made any purchases yet. <a href="{{ url_for('buyer.browse') }}">Browse games</a> to get started!</p>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+// Make 'now' available in template
+const now = new Date();
+</script>
+
+{% endblock %}

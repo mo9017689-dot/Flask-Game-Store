@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <!-- STATS -->
+    <div class="row g-4 mb-5">
+
+        <!-- TOTAL USERS -->
+        <div class="col-md-4 col-lg">
+
+            <div class="card shadow-sm text-center h-100">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Total Users
+                    </h6>
+
+                    <h2 class="text-primary">
+                        {{ total_users }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL GAMES -->
+        <div class="col-md-4 col-lg">
+
+            <div class="card shadow-sm text-center h-100">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Total Games
+                    </h6>
+
+                    <h2 class="text-success">
+                        {{ total_games }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL TRANSACTIONS -->
+        <div class="col-md-4 col-lg">
+
+            <div class="card shadow-sm text-center h-100">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Transactions
+                    </h6>
+
+                    <h2 class="text-dark">
+                        {{ total_transactions }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PENDING REQUESTS -->
+        <div class="col-md-4 col-lg">
+
+            <div class="card shadow-sm text-center h-100">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Pending Requests
+                    </h6>
+
+                    <h2 class="text-warning">
+                        {{ pending_requests }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- TOTAL SALES -->
+        <div class="col-md-4 col-lg">
+
+            <div class="card shadow-sm text-center h-100">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Total Sales
+                    </h6>
+
+                    <h2 class="text-success">
+                        ${{ total_sales }}
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h4 class="mb-3">Management</h4>
+
+            <div class="d-flex flex-wrap gap-3">
+
+                <a href="{{ url_for('admin.users') }}"
+                   class="btn btn-primary">
+                    Users
+                </a>
+
+                <a href="{{ url_for('admin.seller_requests') }}"
+                   class="btn btn-warning">
+                    Seller Requests
+                </a>
+
+                <a href="{{ url_for('admin.games') }}"
+                   class="btn btn-success">
+                    Games
+                </a>
+
+                <a href="{{ url_for('admin.transactions') }}"
+                   class="btn btn-dark">
+                    Transactions
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

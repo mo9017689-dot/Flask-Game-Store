@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ game.title }} - Game Details{% endblock %}
+
+{% block content %}
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="game-media">
+            {% if game.cover_image %}
+                <img src="{{ url_for('buyer.serve_cover', filename=game.cover_image) }}"
+                     alt="{{ game.title }} cover">
+            {% else %}
+                <div class="game-cover-placeholder">No cover image</div>
+            {% endif %}
+            {% if game.video_path %}
+                <video controls preload="metadata">
+                    <source src="{{ url_for('buyer.serve_video', filename=game.video_path) }}">
+                    Your browser does not support video.
+                </video>
+            {% endif %}
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h1 class="game-title mb-2">{{ game.title }}</h1>
+
+                <p class="mb-2">
+                    <span class="badge rounded-pill" style="background:var(--accent);color:#fff;">{{ game.category }}</span>
+                    {% if avg_rating %}
+                        <span class="badge bg-warning text-dark ms-1">{{ "%.1f"|format(avg_rating) }} / 5</span>
+                        <small class="text-muted">({{ reviews|length }} reviews)</small>
+                    {% endif %}
+                </p>
+
+                <p class="mb-3">{{ game.description }}</p>
+
+                <p class="game-price mb-3">
+                    {% if game.price == 0 %}Free{% else %}${{ "%.2f"|format(game.price) }}{% endif %}
+                </p>
+
+                <hr>
+
+                {% if owned %}
+                    <div class="alert alert-success">You own this game.</div>
+                    <p class="mb-2"><strong>License Key:</strong><br><code>{{ owned.license_key }}</code></p>
+                    <a href="{{ url_for('buyer.download', game_id=game.id) }}" class="btn btn-primary">Download</a>
+                {% else %}
+                    {% if game.price == 0 %}
+                        <form action="{{ url_for('buyer.buy_game', game_id=game.id) }}" method="POST" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-success btn-lg">Get Free</button>
+                        </form>
+                    {% else %}
+                        <form action="{{ url_for('buyer.buy_game', game_id=game.id) }}" method="POST" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="btn btn-success btn-lg">Buy Now</button>
+                        </form>
+                    {% endif %}
+
+                        {% if current_user.is_authenticated %}
+                            <form action="{{ url_for('cart.add_to_cart', game_id=game.id) }}" method="POST" class="d-inline ms-1">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-outline-secondary">Add to Cart</button>
+                            </form>
+                            <form action="{{ url_for('buyer.wishlist') }}" method="POST" class="d-inline ms-1">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="game_id" value="{{ game.id }}">
+                            <input type="hidden" name="action" value="{{ 'remove' if in_wishlist else 'add' }}">
+                            <button type="submit" class="btn btn-outline-primary">
+                                {{ 'Remove from Wishlist' if in_wishlist else 'Add to Wishlist' }}
+                            </button>
+                        </form>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>Game Info</h5>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><strong>Downloads:</strong> {{ game.downloads_count }}</li>
+                    <li class="mb-2"><strong>Seller:</strong> {{ game.seller.username }}</li>
+                    <li><strong>Released:</strong> {{ game.created_at.strftime('%B %d, %Y') }}</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card comments-section">
+    <div class="card-body">
+        <h4 class="mb-3">Community Comments</h4>
+
+        {% if current_user.is_authenticated and current_user.role == 'buyer' %}
+            <form action="{{ url_for('buyer.add_comment', game_id=game.id) }}" method="POST" class="comment-form mb-4">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label class="form-label">Write a comment</label>
+                <textarea name="body" class="form-control mb-2" rows="3" maxlength="1000" required
+                          placeholder="Share your thoughts about this game..."></textarea>
+                <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+            </form>
+        {% elif not current_user.is_authenticated %}
+            <p class="text-muted small mb-3"><a href="{{ url_for('auth.login') }}">Login</a> as a buyer to comment.</p>
+        {% endif %}
+
+        {% if comments %}
+            {% for c in comments %}
+                <div class="comment-item">
+                    <div class="comment-author">{{ c.user.username }}</div>
+                    <small class="text-muted">{{ c.created_at.strftime('%b %d, %Y %H:%M') }}</small>
+                    <p class="mb-0 mt-1">{{ c.body }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted mb-0">No comments yet. Be the first!</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-body">
+        <h4 class="mb-3">Star Reviews</h4>
+
+        {% if owned and current_user.is_authenticated %}
+            <form action="{{ url_for('buyer.add_review', game_id=game.id) }}" method="POST" class="mb-4 p-3 rounded"
+                  style="background:color-mix(in srgb, var(--bg-page) 50%, #fff);">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-3">
+                    <label class="form-label">Rating</label>
+                    <select name="rating" class="form-select" required>
+                        <option value="">Select...</option>
+                        {% for n in range(5, 0, -1) %}
+                            <option value="{{ n }}">{{ n }} star{{ 's' if n > 1 }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Review note (optional)</label>
+                    <textarea name="comment" class="form-control" rows="2" maxlength="500"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Submit Review</button>
+            </form>
+        {% endif %}
+
+        {% if reviews %}
+            {% for review in reviews %}
+                <div class="comment-item">
+                    <div class="comment-author">{{ review.user.username }}</div>
+                    <span class="badge bg-warning text-dark">{{ review.rating }} / 5</span>
+                    <small class="text-muted">{{ review.created_at.strftime('%b %d, %Y') }}</small>
+                    {% if review.comment %}<p class="mb-0 mt-1">{{ review.comment }}</p>{% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted mb-0">No star reviews yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

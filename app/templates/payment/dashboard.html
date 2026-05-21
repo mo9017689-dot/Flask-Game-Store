@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Virtual Cards{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='payment.css') }}">
+
+<div class="pay-wrap">
+    <h1 class="page-title">Virtual Card Wallet</h1>
+    <p class="pay-disclaimer">Fictional sandbox only — no real money or banks.</p>
+
+    {% if one_time_card %}
+    <div class="glass alert-card card-issued-banner">
+        <strong>Card issued — save these details now</strong>
+        <p class="mb-1"><strong>Requested by:</strong> {{ one_time_card.requested_by }}
+            ({{ one_time_card.requester_email }}) · Store user #{{ one_time_card.external_user_id }}</p>
+        <p class="mb-1"><strong>16-digit number:</strong>
+            <code class="pan-full">{{ one_time_card.card_number_formatted }}</code>
+            <span class="text-muted small">({{ one_time_card.card_number }})</span></p>
+        <p class="mb-1"><strong>Last 4 digits:</strong> <code>{{ one_time_card.last_four }}</code></p>
+        <p class="mb-0">CVV: <code>{{ one_time_card.cvv }}</code> · Exp: {{ one_time_card.exp_month }}/{{ one_time_card.exp_year }} · Tier: {{ one_time_card.tier }}</p>
+    </div>
+    {% endif %}
+
+    <div class="grid-2">
+        <section class="glass panel">
+            <h3>Issue new card</h3>
+            <form method="POST" action="{{ url_for('payment.create_card') }}">
+                {{ create_form.hidden_tag() }}
+                {{ create_form.tier(class="form-select mb-3") }}
+                {{ create_form.submit(class="btn btn-primary") }}
+            </form>
+        </section>
+        <section class="glass panel">
+            <h3>Charge store wallet</h3>
+            <p class="small text-muted mb-2">Takes money from your virtual card and adds it to your wallet. Card balance must go down.</p>
+            {% if topup_form.card_uuid.choices %}
+            <form method="POST" action="{{ url_for('payment.charge_wallet_from_card') }}">
+                {{ topup_form.hidden_tag() }}
+                <div class="mb-2">
+                    {{ topup_form.card_uuid(class="form-select") }}
+                </div>
+                <div class="mb-2">
+                    {{ topup_form.amount(class="form-control", step="0.01", min="0.01", placeholder="Amount") }}
+                </div>
+                {{ topup_form.submit(class="btn btn-success w-100") }}
+            </form>
+            {% else %}
+            <p class="small mb-0">Issue a card first.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <section class="glass panel mt-4">
+        <h3>Your cards</h3>
+            <div class="vcard-grid">
+                {% for card in cards %}
+                <div class="vcard-anim tier-{{ card.tier }}" onclick="revealCard(this, '{{ card.uuid }}')" style="cursor: pointer;">
+                    {% if card.requested_by %}
+                    <div class="vcard-requester small">Requested by: {{ card.requested_by }}</div>
+                    {% endif %}
+                    <div class="vcard-pan masked">{{ card.masked_pan }}</div>
+                    <div class="vcard-details" style="display:none;">
+                        <div class="vcard-number"></div>
+                        <div class="vcard-cvv"></div>
+                        <div class="vcard-expiry"></div>
+                    </div>
+                    <div class="vcard-balance">${{ card.balance }}</div>
+                    <div class="vcard-meta">{{ card.tier|capitalize }} · Fraud score {{ card.fraud_score|default(0) }}</div>
+                    {% if card.is_frozen %}<span class="badge bg-danger">Frozen</span>{% endif %}
+                    <form method="POST" action="{{ url_for('payment.freeze_own_card', card_uuid=card.uuid) }}" class="mt-2" onclick="event.stopPropagation();">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="freeze" value="{{ 'false' if card.is_frozen else 'true' }}">
+                        <button class="btn btn-sm btn-outline-light">{{ 'Unfreeze' if card.is_frozen else 'Freeze' }}</button>
+                    </form>
+                </div>
+                {% else %}
+                <p>No cards yet. Issue one above.</p>
+                {% endfor %}
+            </div>
+        </section>
+</div>
+
+<script src="{{ url_for('static', filename='payment.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Games{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Browse Games</h1>
+
+<div class="search-section mb-4">
+        <form method="GET" class="row g-3">
+            <div class="col-md-4">
+                <input 
+                    type="text" 
+                    name="search" 
+                    class="form-control" 
+                    placeholder="Search games..."
+                    value="{{ search }}"
+                >
+            </div>
+            
+            <div class="col-md-2">
+                <select name="category" class="form-select">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                        <option value="{{ cat }}" {% if cat == category %}selected{% endif %}>
+                            {{ cat }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-1">
+                <input 
+                    type="number" 
+                    name="price_min" 
+                    class="form-control" 
+                    placeholder="Min $"
+                    value="{{ price_min }}"
+                    step="0.01"
+                >
+            </div>
+
+            <div class="col-md-1">
+                <input 
+                    type="number" 
+                    name="price_max" 
+                    class="form-control" 
+                    placeholder="Max $"
+                    value="{{ price_max }}"
+                    step="0.01"
+                >
+            </div>
+            
+            <div class="col-md-2">
+                <select name="sort" class="form-select">
+                    <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest</option>
+                    <option value="popular" {% if sort == 'popular' %}selected{% endif %}>Most Popular</option>
+                    <option value="price_low" {% if sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_high" {% if sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                </select>
+            </div>
+            
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-success w-100">Search</button>
+            </div>
+        </form>
+</div>
+
+<!-- Games Grid -->
+<div class="row">
+    {% if games %}
+        {% for game in games %}
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="card game-card h-100">
+                    {% if game.cover_image %}
+                        <img class="game-card-thumb" src="{{ url_for('buyer.serve_cover', filename=game.cover_image) }}" alt="">
+                    {% else %}
+                        <div class="game-card-no-thumb">Game</div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="game-title">{{ game.title }}</h5>
+                        <p class="card-text text-muted small">
+                            <strong>Category:</strong> {{ game.category }}
+                        </p>
+                        <p class="card-text small">
+                            {{ game.description[:100] }}...
+                        </p>
+                        
+                        <!-- Rating -->
+                        {% if game.reviews %}
+                            <div class="mb-2">
+                                {% set avg_rating = (game.reviews|map(attribute='rating')|sum) / game.reviews|length %}
+                                <span class="badge bg-warning text-dark">⭐ {{ "%.1f"|format(avg_rating) }}</span>
+                                <small>({{ game.reviews|length }} reviews)</small>
+                            </div>
+                        {% endif %}
+                        
+                        <p class="game-price mb-3">${{ "%.2f"|format(game.price) }}</p>
+                        
+                        <a href="{{ url_for('buyer.game_detail', game_id=game.id) }}" 
+                           class="btn btn-info btn-sm w-100">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                No games found. Try adjusting your search or filters.
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<!-- Pagination -->
+{% if pagination.pages > 1 %}
+    <nav aria-label="Page navigation" class="mt-5">
+        <ul class="pagination justify-content-center">
+            {% if pagination.has_prev %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('buyer.browse', page=1, search=search, category=category, sort=sort, price_min=price_min, price_max=price_max) }}">
+                        First
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('buyer.browse', page=pagination.prev_num, search=search, category=category, sort=sort, price_min=price_min, price_max=price_max) }}">
+                        Previous
+                    </a>
+                </li>
+            {% endif %}
+            
+            {% for page_num in pagination.iter_pages(left_edge=1, right_edge=3) %}
+                {% if page_num %}
+                    {% if page_num == pagination.page %}
+                        <li class="page-item active">
+                            <span class="page-link">{{ page_num }}</span>
+                        </li>
+                    {% else %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('buyer.browse', page=page_num, search=search, category=category, sort=sort, price_min=price_min, price_max=price_max) }}">
+                                {{ page_num }}
+                            </a>
+                        </li>
+                    {% endif %}
+                {% else %}
+                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                {% endif %}
+            {% endfor %}
+            
+            {% if pagination.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('buyer.browse', page=pagination.next_num, search=search, category=category, sort=sort, price_min=price_min, price_max=price_max) }}">
+                        Next
+                    </a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="{{ url_for('buyer.browse', page=pagination.pages, search=search, category=category, sort=sort, price_min=price_min, price_max=price_max) }}">
+                        Last
+                    </a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+
+{% endblock %}

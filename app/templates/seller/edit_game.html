@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Game{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h2 class="mb-4">Edit Game</h2>
+
+                    <form method="POST"
+                          enctype="multipart/form-data">
+
+                        {{ form.hidden_tag() }}
+
+                        <!-- TITLE -->
+                        <div class="mb-3">
+
+                            {{ form.title.label(class="form-label") }}
+
+                            {{ form.title(class="form-control") }}
+
+                            {% if form.title.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.title.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- DESCRIPTION -->
+                        <div class="mb-3">
+
+                            {{ form.description.label(class="form-label") }}
+
+                            {{ form.description(class="form-control", rows="5") }}
+
+                            {% if form.description.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.description.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- PRICE -->
+                        <div class="mb-3">
+
+                            {{ form.price.label(class="form-label") }}
+
+                            {{ form.price(class="form-control") }}
+
+                            {% if form.price.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.price.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- CATEGORY -->
+                        <div class="mb-3">
+
+                            {{ form.category.label(class="form-label") }}
+
+                            {{ form.category(class="form-control") }}
+
+                            {% if form.category.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.category.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        <!-- GAME FILE -->
+                        <div class="mb-3">
+
+                            {{ form.game_file.label(class="form-label") }}
+
+                            {{ form.game_file(class="form-control") }}
+
+                            {% if form.game_file.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.game_file.errors %}
+                                        <small>{{ error }}</small><br>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                            {% if game.file_path %}
+                                <small class="text-muted">
+                                    Current file: {{ game.file_path }}
+                                    — upload a new file to replace it
+                                </small>
+                            {% endif %}
+
+                        </div>
+
+                        <p class="media-upload-hint">Optional — upload new cover or video to replace current:</p>
+                        {% if game.cover_image %}
+                            <p class="small text-muted">Current cover: {{ game.cover_image }}</p>
+                        {% endif %}
+                        {% if game.video_path %}
+                            <p class="small text-muted">Current video: {{ game.video_path }}</p>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            {{ form.cover_image.label(class="form-label") }}
+                            {{ form.cover_image(class="form-control") }}
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form.game_video.label(class="form-label") }}
+                            {{ form.game_video(class="form-control") }}
+                        </div>
+
+                        <!-- SUBMIT -->
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Save Changes
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

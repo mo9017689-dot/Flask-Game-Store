@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}Seller Requests{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Seller Requests</h2>
+
+    {% if requests %}
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-striped align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Applied At</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for request in requests %}
+
+                            <tr>
+
+                                <!-- USERNAME -->
+                                <td>
+                                    {{ request.user.username }}
+                                </td>
+
+                                <!-- SUBMITTED AT -->
+                                <td>
+                                    {{ request.submitted_at }}
+                                </td>
+
+                                <!-- STATUS -->
+                                <td>
+
+                                    {% if request.status == 'pending' %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            Pending
+                                        </span>
+
+                                    {% elif request.status == 'approved' %}
+
+                                        <span class="badge bg-success">
+                                            Approved
+                                        </span>
+
+                                    {% elif request.status == 'rejected' %}
+
+                                        <span class="badge bg-danger">
+                                            Rejected
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-secondary">
+                                            {{ request.status }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                                <!-- ACTIONS -->
+                                <td>
+
+                                    {% if request.status == 'pending' %}
+
+                                        <!-- APPROVE -->
+                                        <form action="{{ url_for('admin.approve_seller', request_id=request.id) }}"
+                                              method="POST"
+                                              class="d-inline">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <button type="submit"
+                                                    class="btn btn-success btn-sm me-2">
+                                                Approve
+                                            </button>
+
+                                        </form>
+
+                                        <!-- REJECT -->
+                                        <form action="{{ url_for('admin.reject_seller', request_id=request.id) }}"
+                                              method="POST"
+                                              class="d-inline">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm">
+                                                Reject
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <span class="text-muted">
+                                            No actions available
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+        <div class="alert alert-info">
+            No seller requests found.
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

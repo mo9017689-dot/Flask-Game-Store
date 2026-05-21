@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='payment.css') }}">
+<h1 class="page-title">Checkout</h1>
+<p>Total: <strong>${{ "%.2f"|format(total) }}</strong> (fictional)</p>
+<ul class="mb-4">
+    {% for item in items %}
+    <li class="game-title">{{ item.game.title }} — ${{ "%.2f"|format(item.game.price) }}</li>
+    {% endfor %}
+</ul>
+<div class="glass panel">
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">{{ form.card_uuid.label(class="form-label") }}{{ form.card_uuid(class="form-select") }}</div>
+        <div class="row">
+            <div class="col-md-3 mb-3">{{ form.last_four.label(class="form-label") }}{{ form.last_four(class="form-control") }}</div>
+            <div class="col-md-2 mb-3">{{ form.cvv.label(class="form-label") }}{{ form.cvv(class="form-control") }}</div>
+            <div class="col-md-2 mb-3">{{ form.exp_month.label(class="form-label") }}{{ form.exp_month(class="form-control") }}</div>
+            <div class="col-md-3 mb-3">{{ form.exp_year.label(class="form-label") }}{{ form.exp_year(class="form-control") }}</div>
+        </div>
+        {{ form.submit(class="btn btn-success btn-lg") }}
+    </form>
+</div>
+<p class="mt-3"><a href="{{ url_for('payment.dashboard') }}">Manage virtual cards</a></p>
+{% endblock %}

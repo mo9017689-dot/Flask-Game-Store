@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Purchase History{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Purchase History</h1>
+
+    {% if transactions %}
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>Game</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for transaction in transactions %}
+                            <tr>
+                                <td>
+                                    {% if transaction.game %}
+                                        <a href="{{ url_for('buyer.game_detail', game_id=transaction.game.id) }}">
+                                            {{ transaction.game.title }}
+                                        </a>
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+                                <td>${{ "%.2f"|format(transaction.amount) }}</td>
+                                <td>
+                                    <span class="badge bg-success">{{ transaction.status }}</span>
+                                </td>
+                                <td>{{ transaction.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-info">
+            No purchases yet.
+            <a href="{{ url_for('buyer.browse') }}" class="alert-link">Browse games</a>
+        </div>
+
+    {% endif %}
+
+{% endblock %}
