@@ -1,133 +1,145 @@
 # Flask Game Store
 
-A full-stack **Flask/Python** digital game marketplace where buyers browse and purchase games, sellers list titles, and admins moderate the platform. Uses **SQLite** by default (MySQL/PostgreSQL supported via `DATABASE_URL`).
+A Flask/Python digital marketplace where **sellers** upload downloadable games and **buyers** browse, pay, and download them. Payments use an in-app **wallet** plus a separate **Virtual Card Service** (fictional sandbox) that simulates card issuance and charges.
 
-## Requirements checklist
+## Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Language | Python 3 |
+| Framework | Flask |
+| ORM | Flask-SQLAlchemy |
+| Auth | Flask-Login, Flask-Bcrypt |
+| Forms / CSRF | Flask-WTF |
+| Database | SQLite (default); PostgreSQL/MySQL via `DATABASE_URL` |
+| Card API | REST + HMAC (requests) |
+
+## Project Structure
+
+```
+Flask_project_Final/
+├── run.py                 # Main store entry (port 5000)
+├── seed.py                # Reset DB + demo users/games
+├── app/                   # Main game store
+│   ├── auth/              # Register, login, email verification
+│   ├── buyer/             # Browse, library, downloads, reviews
+│   ├── seller/            # Game CRUD, seller application
+│   ├── admin/             # Users, requests, refunds, moderation
+│   ├── cart/              # Shopping cart
+│   ├── payment/           # Virtual cards, checkout, wallet top-up
+│   ├── models.py          # Store database models
+│   └── templates/         # Jinja2 UI
+├── card_service/          # Virtual card microservice (port 4000)
+│   └── run_card_service.py
+├── docs/
+│   └── APP_DESCRIPTION.pptx  # ERD & dataflow (submission doc)
+└── .env.example           # Environment variable template
+```
+
+## Requirements Checklist (Course / Rubric)
 
 | Requirement | Status |
 |-------------|--------|
-| Flask / Python | Yes |
-| Database with 3+ tables (SQLite) | Yes — 15+ tables |
-| 7+ functional endpoints | Yes — 40+ routes |
-| README | This file |
-| ERD & dataflow documentation | [`docs/APP_DESCRIPTION.md`](docs/APP_DESCRIPTION.md) |
-| Frontend | Bootstrap templates |
-| Docker (bonus) | `Dockerfile` + `docker-compose.yml` |
+| Language: Flask / Python | Yes |
+| Database with ≥ 3 tables (SQLite or MySQL) | Yes — 17 tables in main store (`instance/store.db`) |
+| ≥ 7 functional endpoints | Yes — 50+ routes on main store; 8 API routes on card service |
 
-## Features
+See **`docs/APP_DESCRIPTION.pptx`** for the **ERD**, **dataflow diagrams**, and app description (open in PowerPoint, Keynote, or Google Slides).
 
-- **Auth**: register, login, logout, email verification (logged in dev mode)
-- **Buyer**: browse/search games, wishlist, wallet purchases, library, downloads, reviews
-- **Seller**: apply, upload games, dashboard, sales
-- **Admin**: users, games, seller requests, transactions
-- **Cart & checkout** with optional virtual card service (sandbox)
+## Quick Start
 
-## Quick start
-
-### 1. Clone and install
+### 1. Environment
 
 ```bash
-git clone <your-repo-url>
-cd Flask_project_version1.2
-python3 -m venv venv
-source venv/bin/activate   # Windows: venv\Scripts\activate
-pip install -r requirements.txt
 cp .env.example .env
+# Edit .env if needed (API keys must match between store and card service)
 ```
 
-### 2. Seed the database
+### 2. Install dependencies
+
+**Main store** (from project root):
+
+```bash
+pip install Flask Flask-SQLAlchemy Flask-Login Flask-Bcrypt Flask-WTF python-dotenv requests
+```
+
+**Card service** (optional, for virtual cards):
+
+```bash
+pip install -r card_service/requirements.txt
+```
+
+### 3. Seed the database (recommended)
 
 ```bash
 python seed.py
 ```
 
-### 3. Run the app
+Creates demo users, two sample games, and placeholder zip files in `uploads/games/`.
+
+### 4. Run both services
+
+**Terminal 1 — Card service** (port 4000):
+
+```bash
+cd card_service
+python run_card_service.py
+```
+
+**Terminal 2 — Main store** (port 5000):
 
 ```bash
 python run.py
 ```
 
-Open **http://127.0.0.1:5000**
+Open: **http://127.0.0.1:5000**
 
-### Demo accounts (after `seed.py`)
+## Demo Accounts
 
-| Role   | Email            | Password    |
-|--------|------------------|-------------|
-| Admin  | admin@test.com   | password123 |
-| Seller | seller@test.com  | password123 |
-| Buyer  | buyer@test.com   | password123 |
+After running `seed.py`:
 
-Buyer wallet starts at **$100** for test purchases.
+| Role | Email | Password | Notes |
+|------|-------|----------|-------|
+| Site owner / Admin | moCrow@test.com | 12345678 | Receives 10% platform commission |
+| Admin | admin@test.com | password123 | |
+| Seller | seller@test.com | password123 | Owns demo games |
+| Buyer | buyer@test.com | password123 | Wallet balance: $100.00 |
 
-## Main API / page endpoints (7+)
+## Main URL Prefixes
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/` | Home / role redirect |
-| GET/POST | `/auth/register` | User registration |
-| GET/POST | `/auth/login` | Login |
-| GET | `/auth/logout` | Logout |
-| GET | `/buyer/browse` | Browse games |
-| GET | `/buyer/game/<id>` | Game detail |
-| POST | `/buyer/buy/<id>` | Purchase with wallet |
-| GET | `/buyer/library` | Owned games |
-| GET | `/buyer/download/<id>` | Download owned game |
-| GET/POST | `/cart/` | View cart |
-| POST | `/cart/add/<id>` | Add to cart |
-| GET | `/seller/dashboard` | Seller dashboard |
-| GET/POST | `/seller/apply` | Seller application |
-| GET | `/admin/dashboard` | Admin dashboard |
-| GET | `/admin/users` | Manage users |
+| Prefix | Module | Examples |
+|--------|--------|----------|
+| `/auth` | Authentication | `/auth/login`, `/auth/register` |
+| `/buyer` | Buyer | `/buyer/browse`, `/buyer/library` |
+| `/seller` | Seller | `/seller/dashboard`, `/seller/games` |
+| `/admin` | Admin | `/admin/dashboard`, `/admin/refunds` |
+| `/cart` | Cart | `/cart/`, `/cart/add/<game_id>` |
+| `/payment` | Payments | `/payment/dashboard`, `/payment/checkout` |
 
-See [`docs/APP_DESCRIPTION.md`](docs/APP_DESCRIPTION.md) for ERD, dataflow, and architecture.
+## Key Features
 
-## Optional: Virtual Card Service
+- **Roles:** buyer, seller, admin (with application workflows for seller/admin promotion)
+- **Commerce:** browse games, cart, direct wallet purchase, checkout with virtual card validation
+- **Wallet:** 10% commission to site owner; seller receives 90%
+- **Library:** license keys and secure game file downloads
+- **Moderation:** admin approval for seller/admin requests, refund handling, game status
+- **Virtual cards:** separate microservice with HMAC-signed API (sandbox only)
 
-Payment features that use virtual cards require the card microservice on port **4000**:
+## Configuration
 
-```bash
-cd card_service
-pip install -r requirements.txt
-python run_card_service.py
-```
+Important variables in `.env` (see `.env.example`):
 
-Wallet-only purchases (`/buyer/buy`) work without the card service.
+- `SECRET_KEY` — Flask session secret (main store)
+- `DATABASE_URL` — e.g. `sqlite:///store.db`
+- `CARD_SERVICE_URL` — default `http://127.0.0.1:4000`
+- `CARD_SERVICE_API_KEY` / `CARD_SERVICE_HMAC_SECRET` — must match card service settings
+- `SITE_OWNER_EMAIL` — wallet that receives platform commission
+- `PLATFORM_COMMISSION` — default `0.10` (10%)
 
-## Docker (bonus)
+## Documentation
 
-```bash
-docker compose up --build
-```
+- **Application Description** — `docs/APP_DESCRIPTION.pptx`
 
-Store: http://localhost:5000
+## License / Disclaimer
 
-## Project structure
-
-```
-├── app/                 # Main Flask application
-│   ├── auth/            # Login, register
-│   ├── buyer/           # Browse, buy, library
-│   ├── seller/          # List games
-│   ├── admin/           # Moderation
-│   ├── cart/            # Shopping cart
-│   ├── payment/         # Virtual cards (optional)
-│   ├── models.py        # SQLAlchemy models
-│   └── templates/       # HTML frontend
-├── card_service/        # Optional payment microservice
-├── docs/                # ERD & dataflow documentation
-├── seed.py              # Demo data
-├── run.py               # Entry point
-└── requirements.txt
-```
-
-## Environment variables
-
-Copy `.env.example` to `.env`. Key variables:
-
-- `SECRET_KEY` — Flask session secret
-- `DATABASE_URL` — default `sqlite:///store.db`
-- `CARD_SERVICE_URL` — optional card API (default `http://127.0.0.1:4000`)
-
-## License
-
-Educational / course project.
+Virtual card and payment features are **fictional demos for education only**. Do not use this code for real payment processing.
