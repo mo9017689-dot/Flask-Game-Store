@@ -17,6 +17,7 @@ from flask_login import login_required, current_user
 from app import db
 from app.models import User, Game, Transaction, Key, WalletTopup, Review, Wishlist, GameComment
 from app.buyer.forms import TopupForm, PurchaseForm
+from app.utils.money import round_money, purchase_allowed, apply_purchase_to_wallets
 import uuid
 import os
 
@@ -119,10 +120,18 @@ def game_detail(game_id):
     if reviews:
         avg_rating = sum(r.rating for r in reviews) / len(reviews)
 
+    can_purchase = False
+    purchase_message = None
+    if current_user.is_authenticated and not owned:
+        purchase_message = purchase_allowed(current_user, game)
+        can_purchase = purchase_message is None
+
     return render_template(
         'buyer/game_detail.html',
         game=game,
         owned=owned,
+        can_purchase=can_purchase,
+        purchase_message=purchase_message,
         reviews=reviews,
         comments=comments,
         avg_rating=avg_rating,
@@ -225,10 +234,6 @@ def buy_game(game_id):
 
     game = Game.query.get_or_404(game_id)
 
-    if game.status != "active":
-        flash("Game is not available.", "danger")
-        return redirect(url_for("buyer.browse"))
-
     existing_key = Key.query.filter_by(
         user_id=current_user.id,
         game_id=game.id
@@ -238,7 +243,13 @@ def buy_game(game_id):
         flash("You already own this game.", "info")
         return redirect(url_for("buyer.library"))
 
-    if current_user.wallet_balance < game.price:
+    blocked = purchase_allowed(current_user, game)
+    if blocked:
+        flash(blocked, "warning")
+        return redirect(url_for("buyer.browse"))
+
+    price = round_money(game.price)
+    if round_money(current_user.wallet_balance) < price:
         flash("Insufficient wallet balance.", "danger")
         return redirect(url_for("buyer.wallet"))
 
@@ -250,19 +261,15 @@ def buy_game(game_id):
             flash("Seller not found.", "danger")
             return redirect(url_for("buyer.browse"))
 
-        buyer.wallet_balance -= game.price
-
-        commission_rate = current_app.config['PLATFORM_COMMISSION']
-        commission = game.price * commission_rate
-        seller_income = game.price - commission
-
-        seller.wallet_balance += seller_income
+        amount, commission, seller_income = apply_purchase_to_wallets(
+            buyer, seller, price
+        )
 
         transaction = Transaction(
             user_id=buyer.id,
             seller_id=seller.id,
             game_id=game.id,
-            amount=game.price,
+            amount=amount,
             commission_amount=commission,
             type="purchase",
             status="success"

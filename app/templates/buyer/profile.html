@@ -16,7 +16,7 @@
                     <p><strong>Status:</strong> <span class="badge {% if user.email_verified %}bg-success{% else %}bg-warning{% endif %}">
                         {% if user.email_verified %}Verified{% else %}Unverified{% endif %}
                     </span></p>
-                    <p class="mb-0"><strong>Wallet:</strong> ${{ "%.2f"|format(user.wallet_balance) }}</p>
+                    <p class="mb-0"><strong>Wallet:</strong> <span class="wallet-amount">${{ user.wallet_balance | money }}</span></p>
                 </div>
             </div>
             
@@ -26,7 +26,7 @@
                 </div>
                 <div class="card-body">
                     <p><strong>Total Purchases:</strong> {{ stats.total_purchases }}</p>
-                    <p><strong>Total Spent:</strong> ${{ "%.2f"|format(stats.total_spent) }}</p>
+                    <p><strong>Total Spent:</strong> ${{ stats.total_spent | money }}</p>
                     <p class="mb-0"><strong>Downloads:</strong> {{ stats.total_downloads }}</p>
                 </div>
             </div>

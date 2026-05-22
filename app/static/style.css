@@ -5,6 +5,12 @@
    ═══════════════════════════════════════════════════════════ */
 
 :root {
+    /* Brand palette — only these four colors (+ color-mix derivatives) */
+    --c-primary: #59B292;
+    --c-accent: #FFC94D;
+    --c-bg-soft: #FAE7CB;
+    --c-highlight: #FA6781;
+
     --font-display: 'Orbitron', system-ui, sans-serif;
     --font-nav: 'Rajdhani', system-ui, sans-serif;
     --font-body: 'Exo 2', system-ui, sans-serif;
@@ -25,8 +31,8 @@
     --glow-lg: 0 0 40px;
 
     --glass-blur: 16px;
-    --glass-border: rgba(255, 255, 255, 0.12);
-    --glass-bg: rgba(12, 18, 36, 0.72);
+    --glass-border: color-mix(in srgb, var(--c-primary) 28%, var(--c-bg-soft) 72%);
+    --glass-bg: color-mix(in srgb, var(--c-bg-soft) 88%, var(--c-primary) 12%);
 
     --space-xs: 0.35rem;
     --space-sm: 0.65rem;
@@ -35,132 +41,68 @@
     --space-xl: 2.25rem;
 }
 
-/* ─── BUYER — neon cyan arcade + icy frost ─── */
-.theme-buyer {
-    --bg-deep: #050810;
-    --bg-page: #0a0f1e;
-    --bg-panel: rgba(10, 18, 38, 0.82);
-    --text: #e8f4ff;
-    --text-muted: #8ba4c4;
-    --neon-primary: #00f0ff;
-    --neon-secondary: #7b61ff;
-    --neon-accent: #ff2bd6;
-    --steel: #3d4f6f;
-    --frost: #c8e7ff;
-    --nav-bg: linear-gradient(120deg, #0c1428 0%, #142a4a 45%, #1a3d5c 100%);
-    --nav-text: #e8f4ff;
-    --nav-hover-bg: rgba(0, 240, 255, 0.15);
-    --nav-hover-text: #00f0ff;
-    --accent: #00f0ff;
-    --accent-2: #7b61ff;
-    --btn-primary: linear-gradient(135deg, #00c8d4 0%, #0066ff 50%, #7b61ff 100%);
-    --btn-glow: rgba(0, 240, 255, 0.45);
-    --brand-game: #00f0ff;
-    --brand-store: #c8e7ff;
-    --panel-badge: linear-gradient(90deg, #00f0ff, #7b61ff);
-    --footer-bg: linear-gradient(90deg, #0a1020, #142a4a);
-    --border: rgba(0, 240, 255, 0.22);
-    --card-bg: rgba(14, 24, 48, 0.65);
-    --shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 1px rgba(0, 240, 255, 0.3);
-    --grid-color: rgba(0, 240, 255, 0.04);
-    --ambient-1: rgba(0, 240, 255, 0.12);
-    --ambient-2: rgba(123, 97, 255, 0.1);
+/* ─── Site-wide premium palette (all roles) ─── */
+.theme-buyer,
+.theme-seller,
+.theme-admin,
+.theme-auth,
+.cyber-ui {
+    --bg-deep: color-mix(in srgb, var(--c-bg-soft) 55%, var(--c-primary) 45%);
+    --bg-page: var(--c-bg-soft);
+    --bg-panel: color-mix(in srgb, var(--c-bg-soft) 92%, var(--c-primary) 8%);
+    --text: color-mix(in srgb, var(--c-primary) 38%, var(--c-highlight) 62%);
+    --text-muted: color-mix(in srgb, var(--c-primary) 52%, var(--c-highlight) 48%);
+    --neon-primary: var(--c-primary);
+    --neon-secondary: var(--c-accent);
+    --neon-accent: var(--c-highlight);
+    --steel: color-mix(in srgb, var(--c-primary) 35%, var(--c-bg-soft) 65%);
+    --frost: var(--c-bg-soft);
+    --nav-bg: linear-gradient(120deg,
+        color-mix(in srgb, var(--c-primary) 88%, var(--c-highlight) 12%) 0%,
+        var(--c-primary) 55%,
+        color-mix(in srgb, var(--c-primary) 75%, var(--c-accent) 25%) 100%);
+    --nav-text: var(--c-bg-soft);
+    --nav-hover-bg: color-mix(in srgb, var(--c-accent) 35%, transparent 65%);
+    --nav-hover-text: var(--c-bg-soft);
+    --accent: var(--c-primary);
+    --accent-2: var(--c-accent);
+    --btn-primary: linear-gradient(135deg,
+        var(--c-primary) 0%,
+        color-mix(in srgb, var(--c-primary) 70%, var(--c-highlight) 30%) 100%);
+    --btn-cta: linear-gradient(135deg,
+        var(--c-accent) 0%,
+        color-mix(in srgb, var(--c-accent) 65%, var(--c-highlight) 35%) 100%);
+    --btn-glow: color-mix(in srgb, var(--c-primary) 40%, transparent 60%);
+    --btn-text-on-dark: var(--c-bg-soft);
+    --btn-text-on-light: color-mix(in srgb, var(--c-primary) 45%, var(--c-highlight) 55%);
+    --brand-game: var(--c-bg-soft);
+    --brand-store: var(--c-accent);
+    --panel-badge: linear-gradient(90deg, var(--c-accent), var(--c-highlight));
+    --footer-bg: linear-gradient(90deg,
+        color-mix(in srgb, var(--c-primary) 85%, var(--c-highlight) 15%),
+        var(--c-primary));
+    --border: color-mix(in srgb, var(--c-primary) 32%, var(--c-bg-soft) 68%);
+    --card-bg: color-mix(in srgb, var(--c-bg-soft) 96%, var(--c-primary) 4%);
+    --shadow: 0 10px 32px color-mix(in srgb, var(--c-primary) 22%, transparent 78%),
+        0 2px 8px color-mix(in srgb, var(--c-highlight) 12%, transparent 88%);
+    --grid-color: color-mix(in srgb, var(--c-primary) 14%, transparent 86%);
+    --ambient-1: color-mix(in srgb, var(--c-primary) 18%, transparent 82%);
+    --ambient-2: color-mix(in srgb, var(--c-accent) 14%, transparent 86%);
 }
 
-/* ─── SELLER — retro magenta + warm cyber gold hints ─── */
+/* Role accents — same palette, different emphasis */
 .theme-seller {
-    --bg-deep: #0a0612;
-    --bg-page: #120a1a;
-    --bg-panel: rgba(22, 12, 32, 0.85);
-    --text: #f5e8ff;
-    --text-muted: #b89fd4;
-    --neon-primary: #ff2bd6;
-    --neon-secondary: #ff6b35;
-    --neon-accent: #ffd166;
-    --steel: #5c4a6e;
-    --frost: #f0e6ff;
-    --nav-bg: linear-gradient(120deg, #1a0a24 0%, #3d1454 50%, #5c1a48 100%);
-    --nav-text: #f5e8ff;
-    --nav-hover-bg: rgba(255, 43, 214, 0.18);
-    --nav-hover-text: #ff6beb;
-    --accent: #ff2bd6;
-    --accent-2: #ff6b35;
-    --btn-primary: linear-gradient(135deg, #ff2bd6 0%, #c41d7a 50%, #ff6b35 100%);
-    --btn-glow: rgba(255, 43, 214, 0.4);
-    --brand-game: #ff6beb;
-    --brand-store: #ffd166;
-    --panel-badge: linear-gradient(90deg, #ff2bd6, #ff6b35);
-    --footer-bg: linear-gradient(90deg, #1a0a24, #3d1454);
-    --border: rgba(255, 43, 214, 0.25);
-    --card-bg: rgba(28, 14, 40, 0.7);
-    --shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 43, 214, 0.35);
-    --grid-color: rgba(255, 43, 214, 0.05);
-    --ambient-1: rgba(255, 43, 214, 0.14);
-    --ambient-2: rgba(255, 107, 53, 0.1);
+    --panel-badge: linear-gradient(90deg, var(--c-primary), var(--c-accent));
+    --brand-store: var(--c-accent);
 }
 
-/* ─── ADMIN — deep indigo command center ─── */
 .theme-admin {
-    --bg-deep: #04060e;
-    --bg-page: #080c18;
-    --bg-panel: rgba(8, 14, 32, 0.88);
-    --text: #dce8ff;
-    --text-muted: #7a8fb8;
-    --neon-primary: #6366f1;
-    --neon-secondary: #22d3ee;
-    --neon-accent: #a78bfa;
-    --steel: #334155;
-    --frost: #e0e7ff;
-    --nav-bg: linear-gradient(120deg, #0f0a24 0%, #1e1b4b 50%, #312e81 100%);
-    --nav-text: #e0e7ff;
-    --nav-hover-bg: rgba(99, 102, 241, 0.2);
-    --nav-hover-text: #a5b4fc;
-    --accent: #6366f1;
-    --accent-2: #22d3ee;
-    --btn-primary: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #22d3ee 100%);
-    --btn-glow: rgba(99, 102, 241, 0.45);
-    --brand-game: #a5b4fc;
-    --brand-store: #22d3ee;
-    --panel-badge: linear-gradient(90deg, #6366f1, #22d3ee);
-    --footer-bg: linear-gradient(90deg, #0f0a24, #1e1b4b);
-    --border: rgba(99, 102, 241, 0.28);
-    --card-bg: rgba(12, 18, 42, 0.75);
-    --shadow: 0 12px 40px rgba(0, 0, 0, 0.5), 0 0 1px rgba(99, 102, 241, 0.35);
-    --grid-color: rgba(99, 102, 241, 0.05);
-    --ambient-1: rgba(99, 102, 241, 0.15);
-    --ambient-2: rgba(34, 211, 238, 0.08);
+    --panel-badge: linear-gradient(90deg, var(--c-primary), var(--c-highlight));
+    --brand-store: var(--c-highlight);
 }
 
-/* ─── AUTH / GUEST — frosted gateway ─── */
-.theme-auth {
-    --bg-deep: #060a14;
-    --bg-page: #0c1220;
-    --bg-panel: rgba(12, 20, 40, 0.8);
-    --text: #e2eeff;
-    --text-muted: #94a8c8;
-    --neon-primary: #38bdf8;
-    --neon-secondary: #818cf8;
-    --neon-accent: #e879f9;
-    --steel: #475569;
-    --frost: #f0f9ff;
-    --nav-bg: linear-gradient(120deg, #0c1220 0%, #1e293b 60%, #0f172a 100%);
-    --nav-text: #e2eeff;
-    --nav-hover-bg: rgba(56, 189, 248, 0.15);
-    --nav-hover-text: #38bdf8;
-    --accent: #38bdf8;
-    --accent-2: #818cf8;
-    --btn-primary: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
-    --btn-glow: rgba(56, 189, 248, 0.4);
-    --brand-game: #38bdf8;
-    --brand-store: #f0f9ff;
-    --panel-badge: linear-gradient(90deg, #38bdf8, #818cf8);
-    --footer-bg: linear-gradient(90deg, #0c1220, #1e293b);
-    --border: rgba(56, 189, 248, 0.22);
-    --card-bg: rgba(15, 23, 42, 0.7);
-    --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-    --grid-color: rgba(56, 189, 248, 0.04);
-    --ambient-1: rgba(56, 189, 248, 0.1);
-    --ambient-2: rgba(129, 140, 248, 0.08);
+.theme-auth .brand-store {
+    color: var(--c-accent) !important;
 }
 
 /* ─── Reset & ambient layers ─── */
@@ -180,7 +122,7 @@ html { scroll-behavior: smooth; }
     background:
         radial-gradient(ellipse 80% 50% at 20% -10%, var(--ambient-1), transparent 55%),
         radial-gradient(ellipse 60% 40% at 90% 20%, var(--ambient-2), transparent 50%),
-        radial-gradient(ellipse 50% 30% at 50% 100%, rgba(0, 0, 0, 0.4), transparent),
+        radial-gradient(ellipse 50% 30% at 50% 100%, color-mix(in srgb, var(--c-primary) 25%, transparent 75%), transparent),
         var(--bg-deep);
     pointer-events: none;
 }
@@ -225,10 +167,13 @@ h1, h2, h3, h4, h5, h6,
 .page-title {
     font-size: clamp(1.35rem, 3.5vw, 1.85rem);
     margin-bottom: var(--space-lg);
-    background: linear-gradient(90deg, var(--frost), var(--neon-primary));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: color-mix(in srgb, var(--c-primary) 30%, var(--c-highlight) 70%);
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: currentColor;
+    border-bottom: 3px solid var(--c-primary);
+    padding-bottom: 0.45rem;
     animation: fade-up 0.6s var(--ease-out) both;
 }
 
@@ -238,8 +183,8 @@ h1, h2, h3, h4, h5, h6,
     font-family: var(--font-game) !important;
     font-size: clamp(0.7rem, 2.2vw, 0.95rem);
     line-height: 1.65;
-    color: var(--neon-primary) !important;
-    text-shadow: 0 0 20px var(--btn-glow);
+    color: color-mix(in srgb, var(--c-primary) 35%, var(--c-highlight) 65%) !important;
+    text-shadow: none;
     letter-spacing: 0.02em;
     word-break: break-word;
 }
@@ -270,7 +215,7 @@ a:hover {
     background: var(--nav-bg) !important;
     padding: 0.55rem 0;
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 24px color-mix(in srgb, var(--c-primary) 22%, transparent 78%);
 }
 
 .site-navbar .container-fluid {
@@ -318,36 +263,51 @@ a:hover {
 }
 
 .site-navbar .nav-wallet {
-    border: 1px solid var(--border);
+    border: 2px solid color-mix(in srgb, var(--c-primary) 35%, var(--c-highlight) 65%) !important;
     border-radius: 999px;
-    background: rgba(0, 0, 0, 0.25);
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+    background: var(--c-accent) !important;
+    color: var(--btn-text-on-light) !important;
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--c-accent) 55%, transparent 45%);
+    font-weight: 700;
 }
 
-.site-navbar .nav-wallet:hover {
-    box-shadow: 0 0 20px var(--btn-glow), inset 0 0 12px rgba(0, 0, 0, 0.2);
+.site-navbar .nav-wallet:hover,
+.site-navbar .nav-wallet:focus {
+    background: color-mix(in srgb, var(--c-accent) 88%, var(--c-bg-soft) 12%) !important;
+    color: var(--btn-text-on-light) !important;
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--c-accent) 60%, transparent 40%);
+    transform: translateY(-1px);
+}
+
+.site-navbar .nav-wallet:hover::after,
+.site-navbar .nav-wallet:focus::after {
+    width: 0;
 }
 
 .site-navbar .nav-wallet strong {
-    color: var(--neon-primary);
-    text-shadow: 0 0 10px var(--btn-glow);
+    color: color-mix(in srgb, var(--c-primary) 48%, var(--c-highlight) 52%) !important;
+    text-shadow: none;
+    font-weight: 800;
+    letter-spacing: 0.02em;
 }
 
 .site-navbar .nav-cta {
-    background: var(--btn-primary) !important;
-    color: #fff !important;
+    background: var(--btn-cta) !important;
+    color: var(--btn-text-on-light) !important;
     border-radius: 999px;
-    box-shadow: 0 0 16px var(--btn-glow);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--c-accent) 45%, transparent 55%);
+    border: 1px solid color-mix(in srgb, var(--c-accent) 70%, var(--c-highlight) 30%);
 }
 
 .site-navbar .nav-cta:hover {
     transform: translateY(-2px) scale(1.02);
-    box-shadow: 0 0 28px var(--btn-glow);
-    color: #fff !important;
+    box-shadow: 0 6px 22px color-mix(in srgb, var(--c-accent) 55%, transparent 45%);
+    color: var(--btn-text-on-light) !important;
 }
 
 .site-navbar .nav-logout:hover {
-    color: var(--neon-accent) !important;
+    color: var(--c-highlight) !important;
+    background: color-mix(in srgb, var(--c-highlight) 22%, transparent 78%) !important;
 }
 
 .site-navbar .navbar-toggler {
@@ -355,7 +315,7 @@ a:hover {
 }
 
 .site-navbar .navbar-toggler-icon {
-    filter: brightness(0) invert(1);
+    filter: brightness(0) saturate(100%) invert(95%) sepia(12%) saturate(350%) hue-rotate(314deg);
 }
 
 @media (max-width: 991.98px) {
@@ -376,7 +336,7 @@ a:hover {
     background: var(--bg-panel);
     backdrop-filter: blur(var(--glass-blur));
     border-bottom: 1px solid var(--border);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--c-primary) 18%, transparent 82%);
     position: relative;
     overflow: hidden;
 }
@@ -416,14 +376,14 @@ a:hover {
 }
 
 .brand-game {
-    color: var(--brand-game) !important;
-    -webkit-text-fill-color: var(--brand-game);
-    text-shadow: 0 0 30px var(--btn-glow);
+    color: color-mix(in srgb, var(--c-primary) 35%, var(--c-highlight) 65%) !important;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
 }
 
 .brand-store {
-    color: var(--brand-store) !important;
-    -webkit-text-fill-color: var(--brand-store);
+    color: color-mix(in srgb, var(--c-accent) 55%, var(--c-highlight) 45%) !important;
+    -webkit-text-fill-color: currentColor;
 }
 
 .panel-badge {
@@ -435,10 +395,10 @@ a:hover {
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--btn-text-on-light);
     background: var(--panel-badge);
     border-radius: 999px;
-    box-shadow: 0 0 20px var(--btn-glow);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--c-highlight) 30%, transparent 70%);
     animation: glow-pulse 3s ease-in-out infinite;
 }
 
@@ -469,8 +429,8 @@ a:hover {
     border-radius: inherit;
     padding: 1px;
     background: linear-gradient(135deg, var(--neon-primary), transparent 40%, var(--neon-secondary));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(var(--c-bg-soft) 0 0) content-box, linear-gradient(var(--c-bg-soft) 0 0);
+    mask: linear-gradient(var(--c-bg-soft) 0 0) content-box, linear-gradient(var(--c-bg-soft) 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0.35;
@@ -482,20 +442,40 @@ a:hover {
 .alert {
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    background: rgba(0, 0, 0, 0.35);
+    background: color-mix(in srgb, var(--c-bg-soft) 88%, var(--c-primary) 12%);
     backdrop-filter: blur(8px);
     color: var(--text);
     font-family: var(--font-body);
-    border-left: 3px solid var(--neon-primary);
+    border-left: 4px solid var(--neon-primary);
     animation: fade-up 0.4s var(--ease-out) both;
+    box-shadow: var(--shadow);
 }
 
-.alert-success { border-left-color: #34d399; }
-.alert-danger { border-left-color: #f87171; }
-.alert-warning { border-left-color: #fbbf24; }
-.alert-info { border-left-color: var(--neon-primary); }
+.alert-success {
+    border-left-color: var(--c-primary);
+    background: color-mix(in srgb, var(--c-bg-soft) 80%, var(--c-primary) 20%);
+}
 
-.btn-close { filter: invert(1); opacity: 0.7; }
+.alert-danger {
+    border-left-color: var(--c-highlight);
+    background: color-mix(in srgb, var(--c-bg-soft) 78%, var(--c-highlight) 22%);
+}
+
+.alert-warning {
+    border-left-color: var(--c-accent);
+    background: color-mix(in srgb, var(--c-bg-soft) 78%, var(--c-accent) 22%);
+}
+
+.alert-info {
+    border-left-color: var(--c-primary);
+    background: color-mix(in srgb, var(--c-bg-soft) 85%, var(--c-primary) 15%);
+}
+
+.btn-close {
+    filter: none;
+    opacity: 0.75;
+    background-color: color-mix(in srgb, var(--c-primary) 25%, transparent 75%);
+}
 
 /* ─── Cards (glass surfaces) ─── */
 .card {
@@ -512,7 +492,7 @@ a:hover {
 .card:hover {
     transform: translateY(-4px);
     border-color: color-mix(in srgb, var(--neon-primary) 50%, var(--border));
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4), 0 0 24px var(--btn-glow);
+    box-shadow: 0 14px 40px color-mix(in srgb, var(--c-primary) 22%, transparent 78%), 0 0 20px var(--btn-glow);
 }
 
 .card .card-title:not(.game-title) {
@@ -534,7 +514,7 @@ a:hover {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.5));
+    background: linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--c-primary) 35%, transparent 65%));
     pointer-events: none;
     opacity: 0;
     transition: opacity var(--dur-med) var(--ease-out);
@@ -554,8 +534,8 @@ a:hover {
 
 .form-control,
 .form-select {
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid var(--border);
+    background: color-mix(in srgb, var(--c-bg-soft) 94%, var(--c-primary) 6%);
+    border: 2px solid var(--border);
     border-radius: var(--radius-sm);
     color: var(--text);
     font-family: var(--font-body);
@@ -564,15 +544,18 @@ a:hover {
                 background var(--dur-fast) var(--ease-out);
 }
 
-.form-control::placeholder { color: var(--steel); }
+.form-control::placeholder {
+    color: var(--text-muted);
+    opacity: 0.9;
+}
 
 .form-control:focus,
 .form-select:focus {
-    background: rgba(0, 0, 0, 0.45);
-    border-color: var(--neon-primary);
+    background: var(--c-bg-soft);
+    border-color: var(--c-primary);
     color: var(--text);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon-primary) 25%, transparent),
-                0 0 20px var(--btn-glow);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-primary) 28%, transparent 72%),
+                0 4px 14px color-mix(in srgb, var(--c-primary) 18%, transparent 82%);
 }
 
 /* ─── Buttons — alive interactions ─── */
@@ -600,7 +583,7 @@ a:hover {
     left: -100%;
     width: 60%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c-bg-soft) 45%, transparent 55%), transparent);
     transition: left 0.5s var(--ease-out);
     z-index: 0;
 }
@@ -613,49 +596,79 @@ a:hover {
 
 .btn-primary {
     background: var(--btn-primary);
-    color: #fff;
-    box-shadow: 0 4px 20px var(--btn-glow);
+    color: var(--btn-text-on-dark);
+    box-shadow: 0 4px 18px var(--btn-glow);
+    border: 1px solid color-mix(in srgb, var(--c-primary) 80%, var(--c-highlight) 20%);
 }
 
 .btn-primary:hover {
-    color: #fff;
+    color: var(--btn-text-on-dark);
     transform: translateY(-2px);
-    box-shadow: 0 8px 32px var(--btn-glow);
-    filter: brightness(1.08);
+    box-shadow: 0 8px 26px color-mix(in srgb, var(--c-primary) 45%, transparent 55%);
+    filter: brightness(1.05);
 }
 
 .btn-success {
-    background: linear-gradient(135deg, #10b981, var(--neon-primary));
-    color: #fff;
-    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);
+    background: linear-gradient(135deg, var(--c-primary), color-mix(in srgb, var(--c-primary) 60%, var(--c-accent) 40%));
+    color: var(--btn-text-on-dark);
+    box-shadow: 0 4px 18px color-mix(in srgb, var(--c-primary) 35%, transparent 65%);
 }
 
 .btn-success:hover {
-    color: #fff;
+    color: var(--btn-text-on-dark);
     transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(16, 185, 129, 0.45);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--c-primary) 40%, transparent 60%);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--c-highlight), color-mix(in srgb, var(--c-highlight) 70%, var(--c-primary) 30%));
+    color: var(--btn-text-on-dark);
+    border: 1px solid color-mix(in srgb, var(--c-highlight) 75%, var(--c-primary) 25%);
+}
+
+.btn-danger:hover {
+    color: var(--btn-text-on-dark);
+    box-shadow: 0 6px 22px color-mix(in srgb, var(--c-highlight) 40%, transparent 60%);
+}
+
+.btn-warning {
+    background: var(--btn-cta);
+    color: var(--btn-text-on-light);
+    border: 1px solid color-mix(in srgb, var(--c-accent) 75%, var(--c-highlight) 25%);
+}
+
+.btn-warning:hover {
+    color: var(--btn-text-on-light);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--c-accent) 45%, transparent 55%);
 }
 
 .btn-outline-primary {
-    color: var(--neon-primary);
-    border: 1px solid var(--neon-primary);
+    color: var(--c-primary);
+    border: 2px solid var(--c-primary);
     background: transparent;
 }
 
 .btn-outline-primary:hover {
-    background: color-mix(in srgb, var(--neon-primary) 15%, transparent);
-    color: var(--frost);
-    box-shadow: 0 0 20px var(--btn-glow);
+    background: color-mix(in srgb, var(--c-primary) 14%, var(--c-bg-soft) 86%);
+    color: color-mix(in srgb, var(--c-primary) 35%, var(--c-highlight) 65%);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--c-primary) 22%, transparent 78%);
 }
 
 .btn-outline-light {
-    border-color: rgba(255, 255, 255, 0.4);
-    color: #fff;
+    border: 2px solid color-mix(in srgb, var(--c-bg-soft) 70%, var(--c-accent) 30%);
+    color: var(--c-bg-soft);
+    background: transparent;
 }
 
 .btn-outline-light:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #fff;
+    background: color-mix(in srgb, var(--c-accent) 22%, transparent 78%);
+    color: var(--c-bg-soft);
+}
+
+.btn-secondary {
+    background: color-mix(in srgb, var(--c-bg-soft) 75%, var(--c-highlight) 25%);
+    color: var(--btn-text-on-light);
+    border: 1px solid color-mix(in srgb, var(--c-highlight) 45%, var(--c-primary) 55%);
 }
 
 .btn-link { color: var(--neon-primary); }
@@ -670,7 +683,7 @@ a:hover {
     border-radius: var(--radius);
     overflow: hidden;
     border: 1px solid var(--border);
-    box-shadow: 0 0 30px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 28px color-mix(in srgb, var(--c-primary) 20%, transparent 80%);
 }
 
 .game-media img,
@@ -697,11 +710,12 @@ a:hover {
 .comment-item {
     padding: var(--space-md);
     margin-bottom: var(--space-sm);
-    background: rgba(0, 0, 0, 0.3);
+    background: color-mix(in srgb, var(--c-bg-soft) 90%, var(--c-primary) 10%);
     border: 1px solid var(--border);
-    border-left: 3px solid var(--neon-primary);
+    border-left: 4px solid var(--neon-primary);
     border-radius: var(--radius-sm);
     transition: border-color var(--dur-fast) var(--ease-out);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--c-primary) 10%, transparent 90%);
 }
 
 .comment-item:hover {
@@ -740,12 +754,12 @@ a:hover {
 }
 
 .search-section {
-    background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2));
+    background: color-mix(in srgb, var(--c-bg-soft) 82%, var(--c-primary) 18%);
     border: 1px solid var(--border);
     padding: var(--space-lg);
     border-radius: var(--radius);
     margin-bottom: var(--space-lg);
-    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 0 24px color-mix(in srgb, var(--c-primary) 8%, transparent 92%);
 }
 
 .search-section .form-control,
@@ -762,8 +776,8 @@ a:hover {
 }
 
 code {
-    background: rgba(0, 0, 0, 0.45);
-    color: var(--neon-primary);
+    background: color-mix(in srgb, var(--c-bg-soft) 70%, var(--c-primary) 30%);
+    color: color-mix(in srgb, var(--c-primary) 40%, var(--c-highlight) 60%);
     padding: 0.2rem 0.5rem;
     border-radius: 6px;
     border: 1px solid var(--border);
@@ -771,34 +785,78 @@ code {
 }
 
 /* ─── Wallet & cards page ─── */
-.wallet-balance {
+.wallet-balance,
+.store-wallet-banner {
     text-align: center;
     padding: var(--space-xl) var(--space-lg);
     border-radius: var(--radius);
-    background: linear-gradient(145deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.2));
-    border: 1px solid var(--border);
-    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.3), 0 0 40px var(--btn-glow);
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--c-primary) 92%, var(--c-highlight) 8%) 0%,
+        var(--c-primary) 55%,
+        color-mix(in srgb, var(--c-primary) 78%, var(--c-accent) 22%) 100%);
+    border: 2px solid color-mix(in srgb, var(--c-primary) 55%, var(--c-highlight) 45%);
+    box-shadow: 0 10px 32px color-mix(in srgb, var(--c-primary) 30%, transparent 70%);
     animation: glow-pulse 4s ease-in-out infinite;
 }
 
-.wallet-balance h3 {
+.store-wallet-banner {
+    text-align: left;
+    margin-bottom: var(--space-lg);
+    animation: none;
+}
+
+.store-wallet-banner .wallet-balance-label,
+.wallet-balance .wallet-balance-label,
+.wallet-balance .text-muted {
+    color: var(--c-bg-soft) !important;
+    opacity: 1 !important;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.wallet-balance h3,
+.store-wallet-banner .wallet-balance-amount {
     font-family: var(--font-display);
     font-size: clamp(2rem, 5vw, 2.75rem);
     font-weight: 800;
     margin: 0;
-    color: var(--neon-primary);
-    text-shadow: 0 0 30px var(--btn-glow);
+    color: var(--c-bg-soft) !important;
+    text-shadow: 0 2px 10px color-mix(in srgb, var(--c-primary) 50%, transparent 50%);
+    -webkit-text-fill-color: var(--c-bg-soft);
+}
+
+.store-wallet-banner .wallet-balance-amount {
+    font-size: clamp(1.75rem, 4vw, 2.35rem);
+    line-height: 1.2;
+}
+
+.store-wallet-banner .wallet-balance-hint {
+    color: color-mix(in srgb, var(--c-bg-soft) 88%, var(--c-accent) 12%);
+    font-size: 0.9rem;
+    margin: 0.35rem 0 0;
+}
+
+/* Wallet amounts in tables & profile */
+.wallet-amount,
+td .wallet-amount {
+    font-weight: 700;
+    color: color-mix(in srgb, var(--c-primary) 35%, var(--c-highlight) 65%) !important;
+}
+
+.owner-wallet-amount {
+    color: color-mix(in srgb, var(--c-primary) 40%, var(--c-highlight) 60%) !important;
+    font-weight: 800;
 }
 
 .fictional-card {
     border-radius: var(--radius-lg);
     padding: var(--space-lg);
-    color: #fff;
+    color: var(--btn-text-on-dark);
     min-height: 200px;
     display: flex;
     flex-direction: column;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 2px solid color-mix(in srgb, var(--c-bg-soft) 40%, var(--c-accent) 60%);
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--c-primary) 28%, transparent 72%);
     transition: transform var(--dur-med) var(--ease-spring),
                 box-shadow var(--dur-med) var(--ease-out);
     position: relative;
@@ -812,21 +870,29 @@ code {
     right: -50%;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.15), transparent 60%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--c-bg-soft) 35%, transparent 65%), transparent 60%);
     pointer-events: none;
 }
 
 .fictional-card:hover {
     transform: translateY(-6px) scale(1.02);
-    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 40px var(--btn-glow);
+    box-shadow: 0 22px 48px color-mix(in srgb, var(--c-primary) 35%, transparent 65%),
+        0 0 24px color-mix(in srgb, var(--c-accent) 30%, transparent 70%);
 }
 
 .fictional-card-blue {
-    background: linear-gradient(135deg, #0c2847 0%, #00a8c4 40%, #0066ff 100%);
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--c-primary) 85%, var(--c-highlight) 15%) 0%,
+        var(--c-primary) 50%,
+        color-mix(in srgb, var(--c-primary) 65%, var(--c-accent) 35%) 100%);
 }
 
 .fictional-card-gold {
-    background: linear-gradient(135deg, #3d2a0a 0%, #c9a227 45%, #ff6b35 100%);
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--c-accent) 55%, var(--c-highlight) 45%) 0%,
+        var(--c-accent) 45%,
+        color-mix(in srgb, var(--c-accent) 70%, var(--c-primary) 30%) 100%);
+    color: var(--btn-text-on-light);
 }
 
 .fictional-card.is-frozen {
@@ -838,7 +904,7 @@ code {
     font-family: var(--font-display);
     font-size: 2.25rem;
     font-weight: 800;
-    text-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 2px 8px color-mix(in srgb, var(--c-primary) 35%, transparent 65%);
 }
 
 .fictional-card-number {
@@ -848,11 +914,11 @@ code {
 }
 
 .fictional-card-freeze {
-    color: rgba(255, 255, 255, 0.9) !important;
+    color: var(--btn-text-on-dark) !important;
 }
 
 .alert-secondary {
-    background: rgba(0, 0, 0, 0.35);
+    background: color-mix(in srgb, var(--c-bg-soft) 85%, var(--c-primary) 15%);
     border: 1px solid var(--border);
     color: var(--text-muted);
 }
@@ -864,10 +930,11 @@ code {
     font-family: var(--font-display);
     font-size: clamp(1.75rem, 5vw, 2.5rem);
     text-align: center;
-    background: linear-gradient(90deg, var(--frost), var(--neon-primary), var(--neon-secondary));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: color-mix(in srgb, var(--c-primary) 28%, var(--c-highlight) 72%);
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: currentColor;
 }
 
 .feature-card {
@@ -879,7 +946,7 @@ code {
 
 .feature-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 30px var(--btn-glow);
+    box-shadow: 0 18px 44px color-mix(in srgb, var(--c-primary) 24%, transparent 76%), 0 0 24px var(--btn-glow);
 }
 
 .feature-card .card-title {
@@ -888,10 +955,10 @@ code {
 
 .demo-box {
     border: 1px solid var(--border);
-    border-left: 3px solid var(--neon-primary);
+    border-left: 4px solid var(--neon-primary);
     border-radius: var(--radius-sm);
     padding: var(--space-md) var(--space-lg);
-    background: rgba(0, 0, 0, 0.25);
+    background: color-mix(in srgb, var(--c-bg-soft) 88%, var(--c-accent) 12%);
 }
 
 /* ─── Tables (admin) ─── */
@@ -903,8 +970,8 @@ code {
 }
 
 .table thead th {
-    background: rgba(0, 0, 0, 0.4);
-    color: var(--neon-primary);
+    background: color-mix(in srgb, var(--c-bg-soft) 65%, var(--c-primary) 35%);
+    color: color-mix(in srgb, var(--c-primary) 30%, var(--c-highlight) 70%);
     font-family: var(--font-nav);
     font-size: 0.8rem;
     font-weight: 700;
@@ -918,7 +985,7 @@ code {
 }
 
 .table tbody tr:hover {
-    background: rgba(0, 240, 255, 0.05);
+    background: color-mix(in srgb, var(--c-primary) 12%, var(--c-bg-soft) 88%);
 }
 
 .badge {
@@ -926,31 +993,129 @@ code {
     letter-spacing: 0.04em;
 }
 
-.bg-success { background: rgba(16, 185, 129, 0.25) !important; color: #6ee7b7 !important; }
-.bg-danger { background: rgba(248, 113, 113, 0.25) !important; color: #fca5a5 !important; }
-.bg-secondary { background: rgba(100, 116, 139, 0.35) !important; color: #cbd5e1 !important; }
-.bg-warning { background: rgba(251, 191, 36, 0.25) !important; color: #fde047 !important; }
+.bg-success {
+    background: color-mix(in srgb, var(--c-primary) 28%, var(--c-bg-soft) 72%) !important;
+    color: color-mix(in srgb, var(--c-primary) 35%, var(--c-highlight) 65%) !important;
+}
+
+.bg-danger {
+    background: color-mix(in srgb, var(--c-highlight) 30%, var(--c-bg-soft) 70%) !important;
+    color: color-mix(in srgb, var(--c-highlight) 55%, var(--c-primary) 45%) !important;
+}
+
+.bg-secondary {
+    background: color-mix(in srgb, var(--c-primary) 18%, var(--c-bg-soft) 82%) !important;
+    color: var(--text) !important;
+}
+
+.bg-warning {
+    background: color-mix(in srgb, var(--c-accent) 35%, var(--c-bg-soft) 65%) !important;
+    color: var(--btn-text-on-light) !important;
+}
+
+.bg-primary {
+    background: var(--c-primary) !important;
+    color: var(--btn-text-on-dark) !important;
+}
+
+.card-header.bg-primary,
+.card-header.bg-primary h5,
+.card-header.bg-primary .text-white {
+    background: var(--c-primary) !important;
+    color: var(--btn-text-on-dark) !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--c-bg-soft) 35%, var(--c-accent) 65%);
+}
+
+.bg-dark {
+    background: color-mix(in srgb, var(--c-primary) 55%, var(--c-highlight) 45%) !important;
+    color: var(--btn-text-on-dark) !important;
+}
+
+.text-white {
+    color: var(--btn-text-on-dark) !important;
+}
+
+.card-header.bg-warning,
+.card-header.bg-warning h5 {
+    background: var(--c-accent) !important;
+    color: var(--btn-text-on-light) !important;
+}
+
+.card-header.bg-info,
+.card-header.bg-info h5,
+.card-header.bg-info .text-white {
+    background: color-mix(in srgb, var(--c-primary) 70%, var(--c-accent) 30%) !important;
+    color: var(--btn-text-on-dark) !important;
+}
+
+.card-header.bg-secondary,
+.card-header.bg-secondary h5,
+.card-header.bg-secondary .text-white {
+    background: color-mix(in srgb, var(--c-primary) 45%, var(--c-highlight) 55%) !important;
+    color: var(--btn-text-on-dark) !important;
+}
 
 /* ─── Pagination ─── */
 .page-link {
-    background: rgba(0, 0, 0, 0.35);
-    color: var(--neon-primary);
+    background: color-mix(in srgb, var(--c-bg-soft) 90%, var(--c-primary) 10%);
+    color: var(--c-primary);
     border-color: var(--border);
     transition: all var(--dur-fast) var(--ease-out);
 }
 
 .page-link:hover {
-    background: color-mix(in srgb, var(--neon-primary) 20%, transparent);
-    color: var(--frost);
-    box-shadow: 0 0 12px var(--btn-glow);
+    background: color-mix(in srgb, var(--c-primary) 18%, var(--c-bg-soft) 82%);
+    color: color-mix(in srgb, var(--c-primary) 30%, var(--c-highlight) 70%);
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--c-primary) 18%, transparent 82%);
 }
 
 .page-item.active .page-link {
     background: var(--btn-primary);
     border-color: transparent;
-    color: #fff;
-    box-shadow: 0 0 16px var(--btn-glow);
+    color: var(--btn-text-on-dark);
+    box-shadow: 0 4px 14px var(--btn-glow);
 }
+
+/* Modals */
+.modal-content {
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    color: var(--text);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--c-bg-soft) 80%, var(--c-primary) 20%);
+}
+
+.modal-title {
+    color: color-mix(in srgb, var(--c-primary) 35%, var(--c-highlight) 65%);
+    font-family: var(--font-display);
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border);
+}
+
+/* Game card placeholders */
+.game-card-no-thumb,
+.game-card-image.placeholder-thumb {
+    background: linear-gradient(145deg,
+        color-mix(in srgb, var(--c-bg-soft) 70%, var(--c-primary) 30%),
+        color-mix(in srgb, var(--c-bg-soft) 75%, var(--c-accent) 25%));
+    color: var(--text-muted);
+}
+
+.game-card-image.placeholder-thumb .placeholder-icon {
+    color: var(--c-primary);
+    font-size: 2rem;
+}
+
+.text-palette-primary { color: var(--c-primary) !important; }
+.text-palette-accent { color: color-mix(in srgb, var(--c-accent) 70%, var(--c-highlight) 30%) !important; }
+.text-palette-highlight { color: var(--c-highlight) !important; }
 
 /* ─── Footer ─── */
 .site-footer {
@@ -991,8 +1156,14 @@ code {
 }
 
 @keyframes glow-pulse {
-    0%, 100% { box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.2), 0 0 20px var(--btn-glow); }
-    50% { box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.2), 0 0 35px var(--btn-glow); }
+    0%, 100% {
+        box-shadow: inset 0 0 24px color-mix(in srgb, var(--c-primary) 10%, transparent 90%),
+            0 4px 18px color-mix(in srgb, var(--c-primary) 20%, transparent 80%);
+    }
+    50% {
+        box-shadow: inset 0 0 28px color-mix(in srgb, var(--c-accent) 14%, transparent 86%),
+            0 6px 26px color-mix(in srgb, var(--c-primary) 28%, transparent 72%);
+    }
 }
 
 @keyframes shimmer {
@@ -1029,6 +1200,42 @@ code {
     }
 
     .wallet-balance { padding: var(--space-lg); }
+}
+
+/* Bootstrap alignment — palette only */
+.text-primary { color: var(--c-primary) !important; }
+.text-danger { color: var(--c-highlight) !important; }
+.text-warning { color: color-mix(in srgb, var(--c-accent) 70%, var(--c-highlight) 30%) !important; }
+.text-success { color: var(--c-primary) !important; }
+
+.border-primary { border-color: var(--c-primary) !important; }
+
+.list-group-item {
+    background: var(--card-bg);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.list-group-item.active {
+    background: var(--c-primary);
+    border-color: var(--c-primary);
+    color: var(--btn-text-on-dark);
+}
+
+.dropdown-menu {
+    background: var(--bg-panel);
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.dropdown-item {
+    color: var(--text);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background: color-mix(in srgb, var(--c-primary) 14%, var(--c-bg-soft) 86%);
+    color: var(--text);
 }
 
 @media (prefers-reduced-motion: reduce) {

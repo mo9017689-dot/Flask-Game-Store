@@ -13,6 +13,10 @@ from app.models import (
     Transaction, Key, User,
 )
 from app.services.card_client import CardServiceClient, CardServiceError as ClientError
+from app.utils.money import (
+    round_money, purchase_block_reason, purchase_allowed,
+    apply_purchase_to_wallets, split_purchase_amount,
+)
 
 
 def _log(action, details=None):
@@ -124,12 +128,23 @@ def create_card():
 @payment_blue_print.route('/checkout', methods=['GET', 'POST'])
 @login_required
 def checkout():
+    blocked = purchase_block_reason(current_user)
+    if blocked:
+        flash(blocked, 'warning')
+        return redirect(url_for('buyer.browse'))
+
     cart = Cart.query.filter_by(user_id=current_user.id).first()
     if not cart or not cart.items:
         flash('Cart is empty.', 'info')
         return redirect(url_for('buyer.browse'))
 
     items = [i for i in cart.items if i.game.status == 'active']
+    for item in items:
+        blocked = purchase_allowed(current_user, item.game)
+        if blocked:
+            flash(blocked, 'warning')
+            return redirect(url_for('cart.view_cart'))
+
     total = sum(i.game.price for i in items)
     cards = _user_cards()
     if not cards:
@@ -173,16 +188,21 @@ def checkout():
 
 
 def _fulfill_purchase(game):
+    if purchase_allowed(current_user, game):
+        return
     if Key.query.filter_by(user_id=current_user.id, game_id=game.id).first():
         return
     buyer = db.session.get(User, current_user.id)
     seller = db.session.get(User, game.seller_id)
-    if buyer.wallet_balance >= game.price:
-        buyer.wallet_balance -= game.price
-    seller.wallet_balance += game.price * (1 - 0.30)
+    if not seller:
+        return
+    price = round_money(game.price)
+    if round_money(buyer.wallet_balance) < price:
+        return
+    amount, commission, _ = apply_purchase_to_wallets(buyer, seller, price)
     txn = Transaction(
         user_id=buyer.id, seller_id=seller.id, game_id=game.id,
-        amount=game.price, commission_amount=game.price * 0.30,
+        amount=amount, commission_amount=commission,
         type='purchase', status='success',
     )
     db.session.add(txn)

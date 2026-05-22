@@ -1,7 +1,12 @@
 """Virtual Card Service — fictional sandbox only. Port 4000."""
 import os
+from pathlib import Path
+
 from dotenv import load_dotenv
 
+# Load project-root .env so API keys match the main store
+_root_env = Path(__file__).resolve().parent.parent / '.env'
+load_dotenv(_root_env)
 load_dotenv()
 
 from app import create_app

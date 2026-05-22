@@ -140,6 +140,22 @@ Important variables in `.env` (see `.env.example`):
 
 - **Application Description** — `docs/APP_DESCRIPTION.pptx`
 
+## GitHub
+
+Push this project to a new public repo (requires [GitHub CLI](https://cli.github.com/) login once):
+
+```bash
+gh auth login
+gh repo create Flask-Game-Store --public --source=. --remote=origin --push
+```
+
+Or create an empty repo on GitHub, then:
+
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+git push -u origin master
+```
+
 ## License / Disclaimer
 
 Virtual card and payment features are **fictional demos for education only**. Do not use this code for real payment processing.

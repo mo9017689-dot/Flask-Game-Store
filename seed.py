@@ -33,6 +33,20 @@ with app.app_context():
     password_hash = bcrypt.generate_password_hash(
         "password123"
     ).decode("utf-8")
+    mocrow_hash = bcrypt.generate_password_hash(
+        "12345678"
+    ).decode("utf-8")
+
+    mocrow_user = User(
+        username="moCrow",
+        email="moCrow@test.com",
+        password_hash=mocrow_hash,
+        role="admin",
+        status="active",
+        is_site_owner=True,
+        wallet_balance=0.0,
+        email_verified=True,
+    )
 
     admin_user = User(
         username="admin",
@@ -64,7 +78,7 @@ with app.app_context():
         email_verified=True,
     )
 
-    db.session.add_all([admin_user, seller_user, buyer_user])
+    db.session.add_all([mocrow_user, admin_user, seller_user, buyer_user])
     db.session.commit()
 
     seller_request = SellerRequest(
@@ -103,6 +117,7 @@ with app.app_context():
 
     print("Database seeded successfully!")
     print("Demo Accounts:")
+    print("  Owner:  moCrow@test.com / 12345678 (commission wallet)")
     print("  Admin:  admin@test.com / password123")
     print("  Seller: seller@test.com / password123")
-    print("  Buyer:  buyer@test.com / password123 (wallet: $100)")
+    print("  Buyer:  buyer@test.com / password123 (wallet: $100.00)")

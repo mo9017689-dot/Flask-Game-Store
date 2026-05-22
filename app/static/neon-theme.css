@@ -1,0 +1,97 @@
+/*
+   Game Store — palette-aligned components
+   Uses variables from style.css (#59B292, #FFC94D, #FAE7CB, #FA6781)
+*/
+
+::selection {
+    background: var(--c-accent);
+    color: var(--btn-text-on-light);
+}
+
+/* Game cards — extra polish */
+.game-card {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform var(--dur-med) var(--ease-out),
+                box-shadow var(--dur-med) var(--ease-out),
+                border-color var(--dur-med) var(--ease-out);
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--c-primary);
+    box-shadow: 0 14px 36px color-mix(in srgb, var(--c-primary) 24%, transparent 76%),
+        0 0 0 1px color-mix(in srgb, var(--c-accent) 25%, transparent 75%);
+}
+
+.game-card-image {
+    height: 220px;
+    background: linear-gradient(145deg,
+        color-mix(in srgb, var(--c-bg-soft) 72%, var(--c-primary) 28%),
+        color-mix(in srgb, var(--c-bg-soft) 78%, var(--c-accent) 22%));
+}
+
+.game-card-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: color-mix(in srgb, var(--c-primary) 35%, var(--c-highlight) 65%);
+}
+
+.game-card-genre {
+    color: var(--text-muted);
+}
+
+.game-card-price {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--c-primary);
+}
+
+.game-card-rating {
+    color: color-mix(in srgb, var(--c-accent) 65%, var(--c-highlight) 35%);
+    font-weight: 600;
+}
+
+.badge-sale {
+    background: linear-gradient(135deg, var(--c-highlight), color-mix(in srgb, var(--c-highlight) 70%, var(--c-accent) 30%));
+    color: var(--btn-text-on-dark);
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--c-highlight) 35%, transparent 65%);
+}
+
+.game-card-overlay {
+    background: color-mix(in srgb, var(--c-primary) 45%, transparent 55%);
+}
+
+/* Legacy utility aliases */
+.text-neon-blue { color: var(--c-primary) !important; }
+.text-neon-purple { color: color-mix(in srgb, var(--c-primary) 50%, var(--c-highlight) 50%) !important; }
+.text-neon-pink { color: var(--c-highlight) !important; }
+.text-neon-green { color: var(--c-primary) !important; }
+.text-neon-orange { color: var(--c-accent) !important; }
+
+.border-glow-blue {
+    border: 2px solid var(--c-primary);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--c-primary) 25%, transparent 75%);
+}
+
+.glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.panel {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+}

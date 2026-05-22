@@ -1,17 +1,22 @@
 :root {
-    --bg: #0f172a;
-    --glass: rgba(255, 255, 255, 0.08);
-    --border: rgba(255, 255, 255, 0.15);
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --accent: #818cf8;
+    --c-primary: #59B292;
+    --c-accent: #FFC94D;
+    --c-bg-soft: #FAE7CB;
+    --c-highlight: #FA6781;
+    --bg: var(--c-bg-soft);
+    --glass: color-mix(in srgb, var(--c-bg-soft) 92%, var(--c-primary) 8%);
+    --border: color-mix(in srgb, var(--c-primary) 32%, var(--c-bg-soft) 68%);
+    --text: color-mix(in srgb, var(--c-primary) 38%, var(--c-highlight) 62%);
+    --muted: color-mix(in srgb, var(--c-primary) 52%, var(--c-highlight) 48%);
+    --accent: var(--c-primary);
+    --text-on-dark: var(--c-bg-soft);
 }
 [data-theme="light"] {
-    --bg: #f1f5f9;
-    --glass: rgba(255, 255, 255, 0.65);
-    --border: rgba(15, 23, 42, 0.1);
-    --text: #0f172a;
-    --muted: #64748b;
+    --bg: var(--c-bg-soft);
+    --glass: color-mix(in srgb, var(--c-bg-soft) 96%, var(--c-primary) 4%);
+    --border: color-mix(in srgb, var(--c-primary) 32%, var(--c-bg-soft) 68%);
+    --text: color-mix(in srgb, var(--c-primary) 38%, var(--c-highlight) 62%);
+    --muted: color-mix(in srgb, var(--c-primary) 52%, var(--c-highlight) 48%);
 }
 * { box-sizing: border-box; }
 body {
@@ -24,9 +29,9 @@ body {
 .bg-gradient {
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle at 20% 20%, #4f46e5 0%, transparent 40%),
-                radial-gradient(circle at 80% 70%, #06b6d4 0%, transparent 35%);
-    opacity: 0.35;
+    background: radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--c-primary) 35%, transparent 65%) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, color-mix(in srgb, var(--c-accent) 30%, transparent 70%) 0%, transparent 35%);
+    opacity: 0.45;
     z-index: 0;
     pointer-events: none;
 }
@@ -40,23 +45,31 @@ body {
 .glass {
     background: var(--glass);
     backdrop-filter: blur(16px);
-    border: 1px solid var(--border);
+    border: 2px solid var(--border);
     border-radius: 16px;
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--c-primary) 15%, transparent 85%);
 }
 .sidebar {
     margin: 1rem;
     padding: 1.25rem;
+    background: linear-gradient(160deg, var(--c-primary), color-mix(in srgb, var(--c-primary) 75%, var(--c-highlight) 25%));
+    color: var(--text-on-dark);
+    border: 2px solid color-mix(in srgb, var(--c-bg-soft) 40%, var(--c-accent) 60%);
 }
-.sidebar h1 { margin: 0; font-size: 1.25rem; }
-.tag { color: var(--muted); font-size: 0.8rem; }
+.sidebar h1 { margin: 0; font-size: 1.25rem; color: var(--text-on-dark); }
+.tag { color: color-mix(in srgb, var(--c-bg-soft) 85%, var(--c-accent) 15%); font-size: 0.8rem; }
 .sidebar nav { display: flex; flex-direction: column; gap: 0.5rem; margin: 1.5rem 0; }
 .sidebar nav a {
-    color: var(--text);
+    color: var(--text-on-dark);
     text-decoration: none;
     padding: 0.5rem 0.75rem;
     border-radius: 8px;
 }
-.sidebar nav a.active, .sidebar nav a:hover { background: rgba(129, 140, 248, 0.25); }
+.sidebar nav a.active,
+.sidebar nav a:hover {
+    background: color-mix(in srgb, var(--c-accent) 35%, transparent 65%);
+    color: color-mix(in srgb, var(--c-primary) 30%, var(--c-highlight) 70%);
+}
 .main { padding: 1rem 1rem 2rem 0; }
 .topbar {
     padding: 1rem 1.25rem;
@@ -66,8 +79,8 @@ body {
     margin-bottom: 1rem;
 }
 .pill {
-    background: #22c55e;
-    color: #052e16;
+    background: var(--c-accent);
+    color: color-mix(in srgb, var(--c-primary) 45%, var(--c-highlight) 55%);
     padding: 0.2rem 0.75rem;
     border-radius: 999px;
     font-size: 0.75rem;
@@ -84,7 +97,7 @@ body {
     animation: fadeIn 0.4s ease;
 }
 .stat-card h4 { margin: 0; color: var(--muted); font-size: 0.8rem; }
-.stat-card p { margin: 0.35rem 0 0; font-size: 1.5rem; font-weight: 700; }
+.stat-card p { margin: 0.35rem 0 0; font-size: 1.5rem; font-weight: 700; color: var(--c-primary); }
 .panel { padding: 1.25rem; margin-bottom: 1rem; }
 .cards-grid {
     display: grid;
@@ -94,17 +107,30 @@ body {
 .vcard {
     padding: 1rem;
     border-radius: 14px;
-    color: #fff;
+    color: var(--text-on-dark);
     min-height: 120px;
     position: relative;
     overflow: hidden;
-    transition: transform 0.25s;
+    transition: transform 0.25s, box-shadow 0.25s;
+    border: 2px solid color-mix(in srgb, var(--c-bg-soft) 35%, var(--c-accent) 65%);
 }
-.vcard:hover { transform: translateY(-4px) scale(1.02); }
-.vcard.blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
-.vcard.purple { background: linear-gradient(135deg, #a855f7, #6b21a8); }
-.vcard.gold { background: linear-gradient(135deg, #f59e0b, #b45309); }
-.vcard.black { background: linear-gradient(135deg, #334155, #020617); }
+.vcard:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--c-primary) 28%, transparent 72%);
+}
+.vcard.blue {
+    background: linear-gradient(135deg, var(--c-primary), color-mix(in srgb, var(--c-primary) 65%, var(--c-accent) 35%));
+}
+.vcard.purple {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c-primary) 55%, var(--c-highlight) 45%), var(--c-highlight));
+}
+.vcard.gold {
+    background: linear-gradient(135deg, var(--c-accent), color-mix(in srgb, var(--c-accent) 70%, var(--c-highlight) 30%));
+    color: color-mix(in srgb, var(--c-primary) 45%, var(--c-highlight) 55%);
+}
+.vcard.black {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--c-primary) 80%, var(--c-highlight) 20%), color-mix(in srgb, var(--c-primary) 55%, var(--c-highlight) 45%));
+}
 .log-list { max-height: 280px; overflow-y: auto; font-size: 0.85rem; }
 .log-item { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
 .btn {
@@ -113,7 +139,21 @@ body {
     border-radius: 8px;
     cursor: pointer;
     font-weight: 600;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
-.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-.btn.danger { background: #ef4444; color: #fff; }
+.btn.ghost {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--border);
+}
+.btn.ghost:hover {
+    background: color-mix(in srgb, var(--c-primary) 12%, var(--c-bg-soft) 88%);
+}
+.btn.danger {
+    background: var(--c-highlight);
+    color: var(--text-on-dark);
+}
+.btn.danger:hover {
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--c-highlight) 40%, transparent 60%);
+}
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; } }

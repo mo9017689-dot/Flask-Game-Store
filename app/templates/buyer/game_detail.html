@@ -26,7 +26,7 @@
                 <h1 class="game-title mb-2">{{ game.title }}</h1>
 
                 <p class="mb-2">
-                    <span class="badge rounded-pill" style="background:var(--accent);color:#fff;">{{ game.category }}</span>
+                    <span class="badge rounded-pill bg-primary">{{ game.category }}</span>
                     {% if avg_rating %}
                         <span class="badge bg-warning text-dark ms-1">{{ "%.1f"|format(avg_rating) }} / 5</span>
                         <small class="text-muted">({{ reviews|length }} reviews)</small>
@@ -36,7 +36,7 @@
                 <p class="mb-3">{{ game.description }}</p>
 
                 <p class="game-price mb-3">
-                    {% if game.price == 0 %}Free{% else %}${{ "%.2f"|format(game.price) }}{% endif %}
+                    {% if game.price == 0 %}Free{% else %}${{ game.price | money }}{% endif %}
                 </p>
 
                 <hr>
@@ -45,7 +45,7 @@
                     <div class="alert alert-success">You own this game.</div>
                     <p class="mb-2"><strong>License Key:</strong><br><code>{{ owned.license_key }}</code></p>
                     <a href="{{ url_for('buyer.download', game_id=game.id) }}" class="btn btn-primary">Download</a>
-                {% else %}
+                {% elif can_purchase %}
                     {% if game.price == 0 %}
                         <form action="{{ url_for('buyer.buy_game', game_id=game.id) }}" method="POST" class="d-inline">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -58,20 +58,22 @@
                         </form>
                     {% endif %}
 
-                        {% if current_user.is_authenticated %}
-                            <form action="{{ url_for('cart.add_to_cart', game_id=game.id) }}" method="POST" class="d-inline ms-1">
-                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                                <button type="submit" class="btn btn-outline-secondary">Add to Cart</button>
-                            </form>
-                            <form action="{{ url_for('buyer.wishlist') }}" method="POST" class="d-inline ms-1">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <input type="hidden" name="game_id" value="{{ game.id }}">
-                            <input type="hidden" name="action" value="{{ 'remove' if in_wishlist else 'add' }}">
-                            <button type="submit" class="btn btn-outline-primary">
-                                {{ 'Remove from Wishlist' if in_wishlist else 'Add to Wishlist' }}
-                            </button>
-                        </form>
-                    {% endif %}
+                    <form action="{{ url_for('cart.add_to_cart', game_id=game.id) }}" method="POST" class="d-inline ms-1">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="btn btn-outline-secondary">Add to Cart</button>
+                    </form>
+                    <form action="{{ url_for('buyer.wishlist') }}" method="POST" class="d-inline ms-1">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="game_id" value="{{ game.id }}">
+                        <input type="hidden" name="action" value="{{ 'remove' if in_wishlist else 'add' }}">
+                        <button type="submit" class="btn btn-outline-primary">
+                            {{ 'Remove from Wishlist' if in_wishlist else 'Add to Wishlist' }}
+                        </button>
+                    </form>
+                {% elif current_user.is_authenticated and purchase_message %}
+                    <div class="alert alert-warning mb-0">{{ purchase_message }}</div>
+                {% elif not current_user.is_authenticated %}
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-primary btn-lg">Login to Buy</a>
                 {% endif %}
             </div>
         </div>
@@ -127,7 +129,7 @@
 
         {% if owned and current_user.is_authenticated %}
             <form action="{{ url_for('buyer.add_review', game_id=game.id) }}" method="POST" class="mb-4 p-3 rounded"
-                  style="background:color-mix(in srgb, var(--bg-page) 50%, #fff);">
+                  style="background:color-mix(in srgb, var(--bg-page) 85%, var(--c-primary) 15%);">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="mb-3">
                     <label class="form-label">Rating</label>

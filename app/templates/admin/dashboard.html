@@ -107,8 +107,31 @@
                     </h6>
 
                     <h2 class="text-success">
-                        ${{ total_sales }}
+                        ${{ total_sales | money }}
                     </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SITE OWNER COMMISSION WALLET (moCrow) -->
+        <div class="col-md-4 col-lg">
+
+            <div class="card shadow-sm text-center h-100 border-dark">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted">
+                        Owner Wallet ({{ site_owner.username if site_owner else 'moCrow' }})
+                    </h6>
+
+                    <h2 class="owner-wallet-amount">
+                        ${{ owner_wallet | money }}
+                    </h2>
+
+                    <small class="text-muted">10% commission · total earned ${{ total_commission | money }}</small>
 
                 </div>
 
@@ -135,6 +158,13 @@
                 <a href="{{ url_for('admin.seller_requests') }}"
                    class="btn btn-warning">
                     Seller Requests
+                    {% if pending_seller_requests %}({{ pending_seller_requests }}){% endif %}
+                </a>
+
+                <a href="{{ url_for('admin.admin_requests') }}"
+                   class="btn btn-warning">
+                    Admin Requests
+                    {% if pending_admin_requests %}({{ pending_admin_requests }}){% endif %}
                 </a>
 
                 <a href="{{ url_for('admin.games') }}"
@@ -145,6 +175,11 @@
                 <a href="{{ url_for('admin.transactions') }}"
                    class="btn btn-dark">
                     Transactions
+                </a>
+
+                <a href="{{ url_for('admin.refund_requests') }}"
+                   class="btn btn-outline-danger">
+                    Refunds
                 </a>
 
             </div>

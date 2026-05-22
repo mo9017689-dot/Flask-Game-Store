@@ -23,6 +23,7 @@
                                 <th>Username</th>
                                 <th>Email</th>
                                 <th>Role</th>
+                                <th>Wallet</th>
                                 <th>Status</th>
                                 <th>Actions</th>
                             </tr>
@@ -47,7 +48,12 @@
                                 <!-- ROLE -->
                                 <td>
                                     {{ user.role }}
+                                    {% if user.is_site_owner %}
+                                        <span class="badge bg-dark">Site Owner</span>
+                                    {% endif %}
                                 </td>
+
+                                <td class="wallet-amount">${{ user.wallet_balance | money }}</td>
 
                                 <!-- STATUS -->
                                 <td>

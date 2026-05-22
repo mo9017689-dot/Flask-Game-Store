@@ -123,7 +123,7 @@ def apply():
         db.session.commit()
 
         flash(
-            "Seller request submitted successfully.",
+            "Seller request submitted. You cannot buy games until it is approved or rejected.",
             "success"
         )
 
@@ -147,7 +147,9 @@ def dashboard():
     ).all()
 
     total_earnings = db.session.query(
-        db.func.sum(Transaction.amount)
+        db.func.sum(
+            Transaction.amount - db.func.coalesce(Transaction.commission_amount, 0)
+        )
     ).filter(
         Transaction.seller_id == current_user.id,
         Transaction.status == "success",

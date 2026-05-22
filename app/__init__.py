@@ -57,6 +57,12 @@ def create_app():
         ensure_schema(db)
         ensure_store_schema(db)
 
+    from app.utils.money import round_money
+
+    @app.template_filter('money')
+    def money_format(value):
+        return f'{round_money(value):.2f}'
+
     @app.context_processor
     def inject_layout():
         endpoint = request.endpoint or ''
@@ -65,8 +71,12 @@ def create_app():
             role = current_user.role
 
         if endpoint.startswith('admin.'):
-            theme = 'theme-admin'
-            site_panel = 'Admin Panel'
+            if endpoint == 'admin.apply_admin':
+                theme = 'theme-buyer'
+                site_panel = None
+            else:
+                theme = 'theme-admin'
+                site_panel = 'Admin Panel'
         elif endpoint.startswith('seller.'):
             if endpoint == 'seller.apply':
                 theme = 'theme-buyer'
@@ -89,9 +99,15 @@ def create_app():
         elif role == 'seller' and endpoint.startswith('seller.') and endpoint != 'seller.apply':
             site_panel = 'Seller Hub'
 
+        from app.utils.money import purchase_block_reason
+        buy_blocked = None
+        if current_user.is_authenticated:
+            buy_blocked = purchase_block_reason(current_user)
+
         return {
             'site_theme': theme,
             'site_panel': site_panel,
+            'purchase_blocked_message': buy_blocked,
         }
 
     return app

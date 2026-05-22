@@ -8,6 +8,8 @@ from app.extensions import db, migrate, limiter, jwt
 
 
 def create_app():
+    _root_env = os.path.join(os.path.dirname(__file__), '..', '..', '.env')
+    load_dotenv(os.path.abspath(_root_env))
     load_dotenv()
     app = Flask(__name__, template_folder='templates', static_folder='static')
     app.config.from_object(Config)

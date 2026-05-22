@@ -13,6 +13,7 @@ class User(db.Model,UserMixin):
     password_hash=db.Column(db.String(255), nullable=False)
     role=db.Column(db.String(20), nullable=False,default='buyer')
     status=db.Column(db.String(20), nullable=False,default='active')
+    is_site_owner=db.Column(db.Boolean, default=False)
     wallet_balance=db.Column(db.Float, nullable=False,default=0.0)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
@@ -111,7 +112,24 @@ class SellerRequest(db.Model):
     'User',
     backref='seller_request',
     foreign_keys=[user_id]
-)   
+)
+
+
+class AdminRequest(db.Model):
+    __tablename__ = 'admin_requests'
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+    status = db.Column(db.String(20), nullable=False, default='pending')
+    submitted_at = db.Column(db.DateTime, default=datetime.utcnow)
+    reviewed_at = db.Column(db.DateTime, nullable=True)
+    rejection_reason = db.Column(db.Text, nullable=True)
+
+    user = db.relationship(
+        'User',
+        backref='admin_request',
+        foreign_keys=[user_id],
+    )
 
 
 class Transaction(db.Model):

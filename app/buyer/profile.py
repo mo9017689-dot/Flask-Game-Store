@@ -3,6 +3,7 @@ from flask_login import login_required, current_user
 from app.buyer import buyer_blue_print
 from app import db, bcrypt
 from app.models import User, Transaction, RefundRequest
+from app.utils.money import round_money, purchase_block_reason
 from app.buyer.forms import PurchaseForm
 from datetime import datetime, timedelta
 import secrets
@@ -20,7 +21,9 @@ def profile():
     
     stats = {
         'total_purchases': Transaction.query.filter_by(user_id=user.id, type='purchase').count(),
-        'total_spent': sum(t.amount for t in Transaction.query.filter_by(user_id=user.id, type='purchase').all() or []),
+        'total_spent': round_money(
+            sum(t.amount for t in Transaction.query.filter_by(user_id=user.id, type='purchase').all() or [])
+        ),
         'total_downloads': sum(1 for t in transactions if t.type == 'purchase'),
     }
     
@@ -124,6 +127,11 @@ def request_refund(transaction_id):
         flash('Please provide a reason.', 'danger')
         return redirect(url_for('buyer.purchase_history'))
     
+    blocked = purchase_block_reason(current_user)
+    if blocked:
+        flash(blocked, 'warning')
+        return redirect(url_for('buyer.purchase_history'))
+
     refund = RefundRequest(
         transaction_id=transaction_id,
         user_id=current_user.id,
@@ -132,5 +140,8 @@ def request_refund(transaction_id):
     db.session.add(refund)
     db.session.commit()
     
-    flash('Refund request submitted. It will be reviewed within 24 hours.', 'success')
+    flash(
+        'Refund request submitted. You cannot buy other games until admin approves or rejects it.',
+        'success',
+    )
     return redirect(url_for('buyer.purchase_history'))

@@ -1,13 +1,30 @@
-/* Payment dashboard — extends cyber theme (visual only) */
+/* Payment dashboard — palette-aligned */
 .pay-wrap { max-width: 1100px; margin: 0 auto; }
+
+.pay-wrap .page-title {
+    display: block;
+    width: 100%;
+    color: color-mix(in srgb, var(--c-primary) 28%, var(--c-highlight) 72%);
+    border-bottom-color: var(--c-highlight);
+}
+
+.pay-wrap h3,
+.glass.panel h3,
+.glass.alert-card h3 {
+    color: color-mix(in srgb, var(--c-primary) 32%, var(--c-highlight) 68%);
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.85rem;
+}
 
 .pay-disclaimer {
     color: var(--text-muted);
     font-size: 0.9rem;
     margin-bottom: 1.25rem;
     padding: 0.65rem 1rem;
-    border-left: 3px solid var(--neon-primary);
-    background: rgba(0, 0, 0, 0.25);
+    border-left: 4px solid var(--c-primary);
+    background: color-mix(in srgb, var(--c-bg-soft) 85%, var(--c-primary) 15%);
     border-radius: var(--radius-sm);
 }
 
@@ -15,7 +32,7 @@
 .glass.alert-card {
     background: var(--card-bg);
     backdrop-filter: blur(var(--glass-blur));
-    border: 1px solid var(--border);
+    border: 2px solid var(--border);
     border-radius: var(--radius);
     padding: 1.35rem;
     box-shadow: var(--shadow);
@@ -25,8 +42,8 @@
 }
 
 .glass.panel:hover {
-    border-color: color-mix(in srgb, var(--neon-primary) 45%, var(--border));
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45), 0 0 24px var(--btn-glow);
+    border-color: color-mix(in srgb, var(--c-primary) 50%, var(--border) 50%);
+    box-shadow: 0 14px 36px color-mix(in srgb, var(--c-primary) 22%, transparent 78%);
 }
 
 .grid-2 {
@@ -44,10 +61,10 @@
 .vcard-anim {
     border-radius: var(--radius-lg);
     padding: 1.35rem;
-    color: #fff;
+    color: var(--btn-text-on-dark);
     min-height: 170px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    border: 2px solid color-mix(in srgb, var(--c-bg-soft) 35%, var(--c-accent) 65%);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--c-primary) 25%, transparent 75%);
     transition: transform var(--dur-med) var(--ease-spring),
                 box-shadow var(--dur-med) var(--ease-out);
     animation: cardIn 0.55s var(--ease-out) both;
@@ -59,13 +76,14 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(125deg, rgba(255, 255, 255, 0.12), transparent 50%);
+    background: linear-gradient(125deg, color-mix(in srgb, var(--c-bg-soft) 22%, transparent 78%), transparent 50%);
     pointer-events: none;
 }
 
 .vcard-anim:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5), 0 0 32px var(--btn-glow);
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 18px 42px color-mix(in srgb, var(--c-primary) 30%, transparent 70%),
+        0 0 20px color-mix(in srgb, var(--c-accent) 28%, transparent 72%);
 }
 
 @keyframes cardIn {
@@ -74,19 +92,32 @@
 }
 
 .tier-blue {
-    background: linear-gradient(135deg, #0c2847 0%, #00a8c4 45%, #0066ff 100%);
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--c-primary) 90%, var(--c-highlight) 10%) 0%,
+        var(--c-primary) 55%,
+        color-mix(in srgb, var(--c-primary) 70%, var(--c-accent) 30%) 100%);
 }
 
 .tier-purple {
-    background: linear-gradient(135deg, #3b0764 0%, #a855f7 50%, #6b21a8 100%);
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--c-primary) 55%, var(--c-highlight) 45%) 0%,
+        color-mix(in srgb, var(--c-highlight) 75%, var(--c-primary) 25%) 50%,
+        var(--c-highlight) 100%);
 }
 
 .tier-gold {
-    background: linear-gradient(135deg, #422006 0%, #f59e0b 50%, #ea580c 100%);
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--c-accent) 60%, var(--c-highlight) 40%) 0%,
+        var(--c-accent) 50%,
+        color-mix(in srgb, var(--c-accent) 75%, var(--c-primary) 25%) 100%);
+    color: var(--btn-text-on-light);
 }
 
 .tier-black {
-    background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #0f172a 100%);
+    background: linear-gradient(135deg,
+        color-mix(in srgb, var(--c-primary) 70%, var(--c-highlight) 30%) 0%,
+        color-mix(in srgb, var(--c-primary) 45%, var(--c-highlight) 55%) 50%,
+        color-mix(in srgb, var(--c-primary) 80%, var(--c-bg-soft) 20%) 100%);
 }
 
 .vcard-pan {
@@ -102,7 +133,7 @@
 
 .vcard-pan.revealed {
     letter-spacing: 0.08em;
-    text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+    text-shadow: 0 1px 6px color-mix(in srgb, var(--c-bg-soft) 40%, transparent 60%);
 }
 
 .vcard-details {
@@ -121,30 +152,58 @@
     font-family: var(--font-display);
     font-size: 1.85rem;
     font-weight: 800;
-    text-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
+    color: var(--c-bg-soft);
+    text-shadow: 0 2px 10px color-mix(in srgb, var(--c-primary) 45%, transparent 55%);
+}
+
+.tier-gold .vcard-balance {
+    color: color-mix(in srgb, var(--c-primary) 45%, var(--c-highlight) 55%);
+    text-shadow: 0 1px 4px color-mix(in srgb, var(--c-accent) 40%, transparent 60%);
+}
+
+.vcard-pan,
+.vcard-pan.masked {
+    color: var(--c-bg-soft);
+    font-weight: 600;
+}
+
+.vcard-requester,
+.vcard-meta {
+    color: color-mix(in srgb, var(--c-bg-soft) 92%, var(--c-accent) 8%);
 }
 
 .vcard-meta {
     font-size: 0.8rem;
-    opacity: 0.92;
+    opacity: 0.95;
     margin-top: 0.5rem;
 }
 
 .vcard-requester {
-    opacity: 0.88;
+    opacity: 0.9;
     letter-spacing: 0.04em;
 }
 
 .card-issued-banner {
-    border: 1px solid var(--neon-primary);
-    box-shadow: 0 0 30px var(--btn-glow);
+    border: 2px solid var(--c-primary);
+    box-shadow: 0 6px 24px color-mix(in srgb, var(--c-primary) 28%, transparent 72%);
     animation: glow-pulse 4s ease-in-out infinite;
 }
 
-.card-issued-banner .pan-full {
+.card-issued-banner,
+.card-issued-banner strong,
+.card-issued-banner p {
+    color: var(--text);
+}
+
+.card-issued-banner .pan-full,
+.card-issued-banner code {
     font-family: monospace;
     font-size: 1.1rem;
     letter-spacing: 0.1em;
     font-weight: 700;
-    color: var(--neon-primary);
+    color: color-mix(in srgb, var(--c-primary) 35%, var(--c-highlight) 65%);
+    background: color-mix(in srgb, var(--c-bg-soft) 75%, var(--c-accent) 25%);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
 }

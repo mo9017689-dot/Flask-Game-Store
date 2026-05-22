@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Refund Requests{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Pending Refund Requests</h2>
+
+    {% if requests %}
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle">
+                        <thead>
+                            <tr>
+                                <th>Buyer</th>
+                                <th>Game</th>
+                                <th>Amount</th>
+                                <th>Reason</th>
+                                <th>Requested</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for req in requests %}
+                            <tr>
+                                <td>{{ req.user.username }}</td>
+                                <td>{{ req.transaction.game.title if req.transaction.game else '—' }}</td>
+                                <td>${{ req.transaction.amount | money }}</td>
+                                <td>{{ req.reason }}</td>
+                                <td>{{ req.created_at }}</td>
+                                <td>
+                                    <form action="{{ url_for('admin.approve_refund', refund_id=req.id) }}"
+                                          method="POST" class="d-inline">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="btn btn-success btn-sm me-2">Approve</button>
+                                    </form>
+                                    <form action="{{ url_for('admin.reject_refund', refund_id=req.id) }}"
+                                          method="POST" class="d-inline">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                        <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="alert alert-info">No pending refund requests.</div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

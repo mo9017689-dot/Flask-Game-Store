@@ -7,6 +7,12 @@
     <h1 class="page-title">Virtual Card Wallet</h1>
     <p class="pay-disclaimer">Fictional sandbox only — no real money or banks.</p>
 
+    <div class="store-wallet-banner" role="status" aria-label="Store wallet balance">
+        <p class="wallet-balance-label mb-1 small text-uppercase">Store wallet balance</p>
+        <p class="wallet-balance-amount mb-0">${{ current_user.wallet_balance | money }}</p>
+        <p class="wallet-balance-hint">Use virtual cards below to add funds, then buy games from your wallet.</p>
+    </div>
+
     {% if one_time_card %}
     <div class="glass alert-card card-issued-banner">
         <strong>Card issued — save these details now</strong>

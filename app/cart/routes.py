@@ -4,6 +4,7 @@ from flask_login import login_required, current_user
 from app.cart import cart_blue_print
 from app import db
 from app.models import Cart, CartItem, Game, StorePaymentLog
+from app.utils.money import round_money, purchase_allowed
 
 
 def _get_or_create_cart():
@@ -19,7 +20,9 @@ def _get_or_create_cart():
 @login_required
 def view_cart():
     cart = _get_or_create_cart()
-    total = sum(item.game.price for item in cart.items if item.game.status == 'active')
+    total = round_money(
+        sum(item.game.price for item in cart.items if item.game.status == 'active')
+    )
     return render_template('cart/view.html', cart=cart, total=total)
 
 
@@ -27,9 +30,10 @@ def view_cart():
 @login_required
 def add_to_cart(game_id):
     game = Game.query.get_or_404(game_id)
-    if game.status != 'active':
-        flash('Game unavailable.', 'warning')
-        return redirect(url_for('buyer.browse'))
+    blocked = purchase_allowed(current_user, game)
+    if blocked:
+        flash(blocked, 'warning')
+        return redirect(request.referrer or url_for('buyer.browse'))
 
     cart = _get_or_create_cart()
     existing = CartItem.query.filter_by(cart_id=cart.id, game_id=game.id).first()

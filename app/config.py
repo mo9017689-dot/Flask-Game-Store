@@ -24,8 +24,9 @@ class Config:
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = 'Lax'
     
-    # Platform Settings
-    PLATFORM_COMMISSION = 0.30
+    # Platform Settings (10% to site owner wallet)
+    PLATFORM_COMMISSION = float(os.environ.get('PLATFORM_COMMISSION', '0.10'))
+    SITE_OWNER_EMAIL = os.environ.get('SITE_OWNER_EMAIL', 'moCrow@test.com')
     
     # File Upload
     UPLOAD_FOLDER = os.environ.get(
