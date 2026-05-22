@@ -18,7 +18,7 @@ A Flask/Python digital marketplace where **sellers** upload downloadable games a
 
 ```
 Flask_project_Final/
-├── run.py                 # Main store entry (port 5000)
+├── run.py                 # Main store entry (port 9999)
 ├── seed.py                # Reset DB + demo users/games
 ├── app/                   # Main game store
 │   ├── auth/              # Register, login, email verification
@@ -86,13 +86,13 @@ cd card_service
 python run_card_service.py
 ```
 
-**Terminal 2 — Main store** (port 5000):
+**Terminal 2 — Main store** (port 9999):
 
 ```bash
 python run.py
 ```
 
-Open: **http://127.0.0.1:5000**
+Open: **http://127.0.0.1:9999**
 
 ## Demo Accounts
 
@@ -138,7 +138,25 @@ Important variables in `.env` (see `.env.example`):
 
 ## Documentation
 
-- **Application Description** — `docs/APP_DESCRIPTION.pptx`
+- **Application Description** — `docs/APP_DESCRIPTION.pptx` (ERD + dataflow for submission)
+- **Complete Code Reference** — `docs/PROJECT_CODE_REFERENCE.pptx` (~4,900 slides: every Python line, env, Docker, models, exam prep)
+- Regenerate code deck: `python3 scripts/generate_code_reference_pptx.py`
+
+## Docker
+
+Build and run both services:
+
+```bash
+cd /Users/ios/Desktop/Flask_project_Final
+docker compose build
+docker compose up -d
+docker compose exec store python seed.py
+```
+
+- Store: http://127.0.0.1:9999  
+- Card service: http://127.0.0.1:4000  
+
+Stop: `docker compose down`
 
 ## GitHub
 

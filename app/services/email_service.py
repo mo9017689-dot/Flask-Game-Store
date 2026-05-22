@@ -9,6 +9,10 @@ import threading
 
 class EmailService:
     """Handle all email operations for the platform."""
+
+    @staticmethod
+    def _app_url():
+        return current_app.config.get('APP_URL', 'http://127.0.0.1:9999').rstrip('/')
     
     @staticmethod
     def send_async(func):
@@ -34,7 +38,7 @@ class EmailService:
             user.email_verification_token_created_at = datetime.utcnow()
             db.session.commit()
             
-            verification_link = f"{current_app.config.get('APP_URL', 'http://localhost:5000')}/auth/verify-email/{token}"
+            verification_link = f"{EmailService._app_url()}/auth/verify-email/{token}"
             
             subject = "Verify Your Email - Game Store"
             body = f"""
@@ -65,7 +69,7 @@ class EmailService:
             <p><strong>Game:</strong> {game.title}</p>
             <p><strong>Amount:</strong> ${transaction.amount:.2f}</p>
             <p><strong>Date:</strong> {transaction.timestamp.strftime('%Y-%m-%d %H:%M')}</p>
-            <p>You can download your game in your <a href="http://localhost:5000/buyer/library">library</a>.</p>
+            <p>You can download your game in your <a href="{EmailService._app_url()}/buyer/library">library</a>.</p>
             <p>If you have any issues, contact support.</p>
             """
             
@@ -91,7 +95,7 @@ class EmailService:
             <p><strong>Sale Amount:</strong> ${transaction.amount:.2f}</p>
             <p><strong>Your Earnings:</strong> ${transaction.amount - commission:.2f}</p>
             <p><strong>Platform Commission:</strong> ${commission:.2f}</p>
-            <p>Check your <a href="http://localhost:5000/seller/dashboard">sales dashboard</a> for more details.</p>
+            <p>Check your <a href="{EmailService._app_url()}/seller/dashboard">sales dashboard</a> for more details.</p>
             """
             
             EmailService._send_email(seller.email, subject, body)
@@ -113,7 +117,7 @@ class EmailService:
             <p><strong>Game:</strong> {refund_request.transaction.game.title}</p>
             <p><strong>Amount:</strong> ${refund_request.transaction.amount:.2f}</p>
             <p><strong>Reason:</strong> {refund_request.reason}</p>
-            <p>Please review and take action in the <a href="http://localhost:5000/admin">admin panel</a>.</p>
+            <p>Please review and take action in the <a href="{EmailService._app_url()}/admin/dashboard">admin panel</a>.</p>
             """
             
             for email in admin_emails:

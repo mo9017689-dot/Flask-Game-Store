@@ -2,7 +2,13 @@ import os
 from datetime import timedelta
 from cryptography.fernet import Fernet
 
-BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+# card_service/app -> parent is service root (/app in Docker)
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+
+
+def _sqlite_uri(db_path):
+    os.makedirs(os.path.dirname(db_path), exist_ok=True)
+    return 'sqlite:///' + db_path.replace('\\', '/')
 
 
 def _get_default_encryption_key():
@@ -30,10 +36,10 @@ def _get_default_encryption_key():
 
 class Config:
     SECRET_KEY = os.environ.get('CARD_SECRET_KEY', 'card-dev-secret')
-    _default_db = os.path.join(BASE_DIR, 'card_service', 'instance', 'card_service.db')
+    _default_db = os.path.join(BASE_DIR, 'instance', 'card_service.db')
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         'CARD_DATABASE_URL',
-        'sqlite:///' + _default_db.replace('\\', '/'),
+        _sqlite_uri(_default_db),
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {'pool_pre_ping': True}
@@ -46,6 +52,7 @@ class Config:
 
     ENCRYPTION_KEY = _get_default_encryption_key()
 
+    RATELIMIT_STORAGE_URI = os.environ.get('RATELIMIT_STORAGE_URI', 'memory://')
     RATELIMIT_DEFAULT = os.environ.get('RATELIMIT_DEFAULT', '120 per minute')
     RATELIMIT_VALIDATE = os.environ.get('RATELIMIT_VALIDATE', '20 per minute')
     RATELIMIT_CHARGE = os.environ.get('RATELIMIT_CHARGE', '30 per minute')

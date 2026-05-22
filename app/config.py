@@ -10,6 +10,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 class Config:
     # Security: Use environment variables
     SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-key-change-in-production')
+    APP_URL = os.environ.get('APP_URL', 'http://127.0.0.1:9999')
     
     # Database
     SQLALCHEMY_DATABASE_URI = os.environ.get(

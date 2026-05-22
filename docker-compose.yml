@@ -1,0 +1,44 @@
+services:
+  store:
+    build: .
+    image: flask-game-store:latest
+    ports:
+      - "9999:9999"
+    environment:
+      FLASK_HOST: "0.0.0.0"
+      FLASK_PORT: "9999"
+      FLASK_DEBUG: "0"
+      APP_URL: http://127.0.0.1:9999
+      SECRET_KEY: change-me-in-production
+      DATABASE_URL: sqlite:////app/instance/store.db
+      CARD_SERVICE_URL: http://card-service:4000
+      CARD_SERVICE_API_KEY: dev-store-api-key-change-in-production
+      CARD_SERVICE_HMAC_SECRET: dev-hmac-secret-change-in-production
+      SITE_OWNER_EMAIL: moCrow@test.com
+    volumes:
+      - store_instance:/app/instance
+      - ./uploads:/app/uploads
+    depends_on:
+      card-service:
+        condition: service_started
+
+  card-service:
+    build:
+      context: ./card_service
+      dockerfile: Dockerfile
+    image: flask-card-service:latest
+    ports:
+      - "4000:4000"
+    environment:
+      CARD_SECRET_KEY: change-me-card-secret
+      CARD_DATABASE_URL: sqlite:////app/instance/card_service.db
+      CARD_INTERNAL_API_KEY: dev-store-api-key-change-in-production
+      CARD_HMAC_SECRET: dev-hmac-secret-change-in-production
+      JWT_SECRET_KEY: change-me-jwt-secret
+      RATELIMIT_STORAGE_URI: memory://
+    volumes:
+      - card_instance:/app/instance
+
+volumes:
+  store_instance:
+  card_instance:

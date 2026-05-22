@@ -14,8 +14,14 @@ def create_app():
     app = Flask(__name__, template_folder='templates', static_folder='static')
     app.config.from_object(Config)
 
-    inst = os.path.join(app.root_path, '..', 'instance')
+    inst = os.path.abspath(os.path.join(app.root_path, '..', 'instance'))
     os.makedirs(inst, exist_ok=True)
+    # Ensure SQLite parent dir exists when URI points at /app/instance/...
+    db_uri = app.config.get('SQLALCHEMY_DATABASE_URI', '')
+    if db_uri.startswith('sqlite:///'):
+        db_path = db_uri.replace('sqlite:///', '', 1)
+        if db_path.startswith('/'):
+            os.makedirs(os.path.dirname(db_path), exist_ok=True)
 
     db.init_app(app)
     migrate.init_app(app, db)
